@@ -20,7 +20,7 @@ Press F6 and fly over the whole city.
 
 <img src="https://img.shields.io/badge/Status-Beta,_for_testing-C2410C?style=flat-square" alt="Status: beta, for testing" />
 <img src="https://img.shields.io/badge/Built-22_to_26_December_2026-6D28D9?style=flat-square" alt="Built 22 to 26 December 2026" />
-<img src="https://img.shields.io/badge/Game_files-Not_included-334155?style=flat-square" alt="Game files are not included" />
+<img src="https://img.shields.io/badge/Game_files-In_the_owner's_cloud_drive-334155?style=flat-square" alt="Game files are in the project owner's cloud drive" />
 
 <br>
 
@@ -44,7 +44,7 @@ Press F6 and fly over the whole city.
 > **This is just a simulator.** It was built for testing, for learning and for fun, and it is a **beta**. We tried to make it match the real map as closely as we could, but of course it can't be a hundred percent real. Roads, hills, house positions and house sizes come from real open map data. Most house fronts, colours, windows, gates, small shops and people are invented. Please don't use it for navigation, planning or anything serious.
 
 > [!NOTE]
-> **This repository holds the code, the scripts, the pictures and this document.** The city itself (12 GB of maps, models and surfaces) and the Blender files are too big for GitHub. They are stored separately as one private packed file, `Mangalore simulator.7z`. With this repository alone the game can't be opened or built.
+> **This repository holds the code, the scripts, the pictures and this document.** The city itself (12 GB of maps, models and surfaces) and the Blender files are too big for GitHub. **The game files are in the project owner's cloud drive**, as one packed file, `Mangalore simulator.7z`. With this repository alone the game can't be opened or built.
 
 <table>
 <tr>
@@ -1393,7 +1393,7 @@ Get-FileHash "Mangalore simulator.7z" -Algorithm SHA256
 ## Build the game again
 
 > [!NOTE]
-> You need the packed project `Mangalore simulator.7z` for this, which is stored privately. This repository alone is not enough.
+> You need the packed project `Mangalore simulator.7z` for this. It is in the project owner's cloud drive. This repository alone is not enough.
 
 ### What you need
 
