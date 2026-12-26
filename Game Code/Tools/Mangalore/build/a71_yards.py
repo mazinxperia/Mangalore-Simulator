@@ -1,0 +1,23 @@
+"""Life in empty plots: old huts, ruins, mossy walls, bamboo, fallen trunks and stones (scanned free models) on open ground beside the lanes, turned to the road; never on roads, houses, water, home or trees. -> group Yards in inst/index.json
+args: <pylib>"""
+import sys; sys.path[:0]=[sys.argv[1],__file__.rsplit('\\',1)[0].rsplit('/',1)[0]]
+from mlib import *; import json,os,math; from scipy.spatial import cKDTree
+I_=OUT+'inst/'; FR=OUT+'free/'; J=json.load(open(I_+'index.json')); M=json.load(open(FR+'models.json')); M=M if isinstance(M,list) else M.get('models',list(M.values())); D={q['name']:q for q in M if q.get('usable',True) and os.path.exists(FR+'glb/'+q['name']+'.glb')}; rg=np.random.default_rng(71)
+G=np.load(OUT+'ground.npy',mmap_mode='r'); DR=np.load(OUT+'droad.npy',mmap_mode='r'); DB=np.load(OUT+'dbuild.npy',mmap_mode='r'); CO=np.load(OUT+'compound.npy',mmap_mode='r'); w=np.unpackbits(np.load(OUT+'water.npz')['mask'],count=N*N).reshape(N,N).astype(bool); z=np.load(OUT+'road_samples.npz'); RT=cKDTree(np.stack([z['x'],z['y']],1))
+tr=[np.fromfile(I_+q['file']+'.bin',np.float32).reshape(q['n'],10+q['cd'])[:,:2]*[.01,-.01] for g in('Trees','YardTrees') for q in J[g]]; TT=cKDTree(np.concatenate(tr)); taken=np.zeros((0,3))
+#     name: (how many, nearest to a road, farthest, free from houses, free from trees, size from, to, sink)
+WANT=dict(hut_ruin_b=(110,5.,24.,3.5,3.,.95,1.1,.10),hut_tile_roof=(90,5.,24.,3.5,3.,.95,1.1,.10),brick_ruin_low=(210,2.6,18.,1.5,1.8,.9,1.2,.10),brick_wall_moss=(170,2.2,14.,1.6,1.8,.9,1.15,.08),stone_brick_wall=(120,2.4,16.,1.6,1.8,.9,1.1,.08),bamboo_clump=(520,5.5,60.,3.5,4.,.7,1.15,.05),log_fallen=(260,2.5,40.,1.5,1.2,.8,1.3,.06),log_dead_a=(200,2.5,40.,1.5,1.2,.8,1.3,.06),log_dead_b=(200,2.5,40.,1.5,1.2,.8,1.3,.06),log_moss=(240,2.5,40.,1.5,1.2,.8,1.3,.06),branch_fallen=(700,1.6,40.,1.,.6,.8,1.4,.03),stump_a=(420,2.,50.,1.5,1.5,.8,1.3,.05),stump_b=(420,2.,50.,1.5,1.5,.8,1.3,.05),stump_rotten=(300,2.,50.,1.5,1.5,.8,1.3,.05),palm_stump=(380,2.,50.,1.5,1.5,.8,1.2,.05),palm_trunk_cut=(260,2.,40.,1.5,1.5,.8,1.2,.05),stones_field=(300,1.8,40.,1.2,1.,.7,1.3,.05),rock_pile_grey=(260,1.6,30.,1.2,1.,.7,1.2,.05),rock_grey_big=(160,3.5,60.,2.5,2.,.6,1.2,.12),stone_flat_moss=(420,1.4,40.,1.,.8,.7,1.4,.04),rock_small=(900,1.,40.,.8,.5,.7,1.6,.02),rock_brown=(700,1.,40.,.8,.5,.7,1.6,.03))
+L=[]; used=json.load(open(FR+'used.json')); cell=lambda x,y:(((E-y)/ST).round().astype(int).clip(0,N-1),((x+E)/ST).round().astype(int).clip(0,N-1))
+for k,(n,a,b,hs,tf,s0,s1,sink) in WANT.items():
+    if k not in D: print('not ready',k); continue
+    sink=max(sink,D[k].get('sink',0) or 0); sz=D[k]['size']; rad=max(sz[0],sz[1])/2; i=rg.integers(0,len(z['x']),n*60); d=rg.uniform(a,b,len(i))+z['hw'][i]+rad*.8+1.4*(z['fL'][i]>.3); sd=rg.choice([-1,1],len(i)); x=z['x'][i]+z['nx'][i]*d*sd; y=z['y'][i]+z['ny'][i]*d*sd; r,c=cell(x,y); ok=(np.hypot(x,y)<4950)&(np.asarray(DR)[r,c]>a*.8+rad*.6)&(np.asarray(DB)[r,c]>hs+rad*.8)&~w[r,c]&~np.asarray(CO)[r,c]; x,y,i,sd=x[ok],y[ok],i[ok],sd[ok]
+    q=np.stack([[np.asarray(G)[cell(x+dx*rad*.8,y+dy*rad*.8)] for dx,dy in((0,0),(1,0),(-1,0),(0,1),(0,-1))]])[0]; lo,hi=q.min(0),q.max(0); ok=(hi-lo<.10+rad*.22)&(TT.query(np.stack([x,y],1))[0]>tf+rad*.5); x,y,i,sd,lo,mid=x[ok],y[ok],i[ok],sd[ok],lo[ok],q[0][ok]
+    if len(taken): t=cKDTree(taken[:,:2]); dd,ii=t.query(np.stack([x,y],1)); ok=dd>taken[ii,2]+rad+.6; x,y,i,sd,lo,mid=x[ok],y[ok],i[ok],sd[ok],lo[ok],mid[ok]
+    if not len(x): print(k,'no place'); continue
+    P=np.stack([x,y],1); keep=np.ones(len(P),bool)
+    for p,q_ in cKDTree(P).query_pairs(max(rad*2.6,9. if rad>1.5 else 2.)):
+        if keep[p] and keep[q_]: keep[q_]=False
+    f=np.flatnonzero(keep)[:n]; x,y,i,sd,lo,mid=x[f],y[f],i[f],sd[f],lo[f],mid[f]; taken=np.concatenate([taken,np.stack([x,y,np.full(len(x),rad)],1)]); fx,fy=-z['nx'][i]*sd,-z['ny'][i]*sd      # towards the road
+    face=np.arctan2(-fy,fx)-math.pi/2+rg.normal(0,.12 if 'hut' in k or 'wall' in k else 3.,len(x)); s=rg.uniform(s0,s1,len(x)); h=(lo*.7+mid*.3)-sink*s; A=np.stack([x*100,-y*100,h*100,face*0,face*0,np.sin(face/2),np.cos(face/2),s,s,s],1).astype(np.float32); A.tofile(I_+f'yd_{k}.bin'); big=sz[2]>1.2
+    L.append(dict(file='yd_'+k,mesh='Free/'+k,n=len(A),cd=0,coll=0 if D[k].get('foliage') and 'bamboo' not in k or sz[2]<.25 else 1,shadow=1,df=1 if big and not D[k].get('foliage') else 0,far=260 if big else 80,**({'wind':25} if D[k].get('foliage') else {}))); used.append(k)
+J['Yards']=L; json.dump(J,open(I_+'index.json','w')); json.dump(sorted(set(used)),open(FR+'used.json','w')); say('placed',{q['file'][3:]:q['n'] for q in L},'ALLDONE')

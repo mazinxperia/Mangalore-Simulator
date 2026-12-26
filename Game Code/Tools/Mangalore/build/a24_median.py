@@ -1,0 +1,9 @@
+"""Plants on the dividers of the big roads: hedge, red leaves, small palms. -> inst Median"""
+import sys; sys.path[:0]=[sys.argv[1],__file__.rsplit('\\',1)[0].rsplit('/',1)[0]]
+from mlib import *; from a9_instances import save,index,quat; from roadfield import Roads,undul; from scipy.spatial import cKDTree
+rg=np.random.default_rng(131); q0=np.load(OUT+'road_samples.npz',allow_pickle=True); q={k:q0[k] for k in q0.files}; RD=Roads(); X,Y,NX,NY,HW=[q[k] for k in('x','y','nx','ny','hw')]; J=np.flatnonzero(q['opp']&~q['br']&(np.hypot(X,Y)<5050)&((NX>0)|((NX==0)&(NY>0)))); J=J[np.arange(len(J))%2==0]; g=1.
+ii,ok,t,l,de=RD.near(X[J]-NX[J]*(HW[J]+g),Y[J]-NY[J]*(HW[J]+g),16,14.); o=(RD.tx[ii]*RD.tx[J][:,None]+RD.ty[ii]*RD.ty[J][:,None])<-.8; do=np.where(ok&o,de,99.).min(1); k=(do<5.)&(do>-.6); J,do=J[k],do[k]; w=g+do; J,w=J[w>.85],w[w>.85]; m=HW[J]+w/2; x,y=X[J]-NX[J]*m+rg.normal(0,.06,len(J)),Y[J]-NY[J]*m+rg.normal(0,.06,len(J)); free=RD.near(x,y,12)[4].min(1)>.28; x,y,w=x[free],y[free],w[free]; ii,ok,t,l,de=RD.near(x,y,16); z=RD.height(ii,t,l,de,ok,.018,x,y)+.20
+s=np.sin(np.arange(len(x))*0+undul(x,y,60.)); dead=undul(x+400,y,35.)>1.0; r=rg.random(len(x)); kd=np.where(dead,9,np.where(s>.55,1,np.where(s<-.6,2,0))); kd=np.where((r<.055)&(w>1.1),3,kd); L=[]
+for c,(nm,s0,far,wind) in enumerate((('/Game/NorthernSky/Plants/SM_Real_Hedge_Bush',.52,150,0),('/Game/NorthernSky/Plants/SM_Red_Cordyline',.42,130,20),('/Game/NorthernSky/Plants/SM_Real_Hedge_Bush_Light',.48,150,0),('Trees/SM_T_areca_0',.34,260,38))):
+    j=np.flatnonzero(kd==c); s_=s0*rg.uniform(.82,1.18,len(j))*np.clip(w[j]/1.6,.7,1.25); L.append(save(f'median_{c}',nm,x[j],y[j],z[j]-.02,quat(rg.uniform(0,6.28,len(j))),np.stack([s_,s_,s_*rg.uniform(.9,1.2,len(j))],1),coll=0,shadow=1,far=far,wind=wind))
+index('Median',L); say('ALLDONE')

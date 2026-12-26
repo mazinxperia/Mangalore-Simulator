@@ -1,0 +1,10 @@
+#!/bin/bash
+# second round: everything into Unreal again. log: $1
+cd "$(dirname "$0")"; G=../../../SourceFiles/Mangalore/glb; r(){ echo "== $(date +%H:%M:%S) $*" | cut -c1-120; timeout 1500 python mrun.py "$@" 2>&1 | tail -c 260; echo; }
+mem(){ powershell.exe -NoProfile -Command "\$p=Get-Process UnrealEditor; \$o=Get-CimInstance Win32_OperatingSystem; '   Unreal {0:N1} GB, free {1:N1} GB' -f (\$p.PrivateMemorySize64/1GB),(\$o.FreePhysicalMemory/1MB)"; }
+{ bash mrestart.sh nolevel; r u4_textures.py 600 Sign_ GroundMask new anylevel; r u12_mat_signs.py 300 anylevel; r u11_mat_props.py 600 P_Cable anylevel; r u13_mat_far.py 600 Far_Leaf anylevel
+r u2_import.py 900 pumps folder=Pumps df=1 anylevel; r u2_import.py 600 life folder=Life df=0 anylevel; r u2_import.py 600 water folder=Water df=0 nanite=0 coll=none anylevel; r u2_import.py 600 rails folder=Props df=0 anylevel; r u2_import.py 600 far folder=Far df=0 coll=none anylevel; r u2_import.py 600 signs folder=Signs df=0 anylevel; r u2_import.py 600 roadsigns folder=Signs2 df=0 anylevel; r u2_import.py 1200 $(ls $G | grep '^wires_' | sed 's/.glb//') folder=Wires df=0 coll=none anylevel; mem
+bash mrestart.sh nolevel; r u2_import.py 1500 $(ls $G | grep '^walls_' | sed 's/.glb//') folder=Walls df=0 anylevel; mem
+bash mrestart.sh nolevel; r u2_import.py 1500 $(ls $G | grep '^roads_' | sed 's/.glb//') folder=Roads fall=0.3 df=0 fulluv=1 anylevel; mem
+bash mrestart.sh; mem; r u1_ground.py 600; r u3_tiles.py 300 folder=Roads label=MG_Road shadow=1; r u3_tiles.py 300 folder=Walls label=MG_Wall pre=SM_Wall shadow=1; r u3_tiles.py 200 folder=Signs label=MG_Sign shadow=1 coll=0; r u3_tiles.py 200 folder=Signs2 label=MG_RoadSign shadow=1 coll=1; r u3_tiles.py 300 folder=Wires label=MG_Wire shadow=1 coll=0 far=450; r u3_tiles.py 200 folder=Water label=MG_Water shadow=0 coll=0
+for g in Houses Gates Poles Trees Rails Piers Far Pumps Vehicles Life Potholes Green; do r u10_instances.py 1200 $g; done; r u15_highway.py 200; r u8_sky.py 200; mem; bash mrestart.sh; mem; echo ALLDONE; } > "$1" 2>&1

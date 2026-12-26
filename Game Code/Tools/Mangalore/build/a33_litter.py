@@ -1,0 +1,25 @@
+"""Small dirt along all roads: stones, dry leaves, paper, plastic, soil crumbs. -> glb/litter.glb, inst Litter"""
+import sys; sys.path[:0]=[sys.argv[1],__file__.rsplit('\\',1)[0].rsplit('/',1)[0]]
+from mlib import *; from kit import MB; from a9_instances import save,index,quat; from roadfield import Roads,undul
+rg=np.random.default_rng(303); G=GLB(); nz=lambda v:v/np.maximum(np.linalg.norm(v,axis=-1,keepdims=True),1e-9)
+OCT=np.array([(1,0,0),(0,1,0),(-1,0,0),(0,-1,0),(0,0,1),(0,0,-1.),(.62,.62,.45),(-.62,.62,.45),(-.62,-.62,.45),(.62,-.62,.45)]); OF=np.array([(6,4,0),(0,1,6),(6,1,4),(7,4,1),(1,2,7),(7,2,4),(8,4,2),(2,3,8),(8,3,4),(9,4,3),(3,0,9),(9,0,4),(1,0,5),(2,1,5),(3,2,5),(0,3,5)])
+def put(m,X,N,k,al):
+    T=X.reshape(-1,3,3); w=np.cross(T[:,1]-T[:,0],T[:,2]-T[:,0]); b=(w*N.reshape(-1,3,3).mean(1)).sum(1)<0; T=T.copy(); M=N.reshape(-1,3,3).copy(); T[b]=T[b][:,::-1]; M[b]=M[b][:,::-1]; X=T.reshape(-1,3); m.add('Litter',X,np.arange(len(X)).reshape(-1,3),X[:,:2]*4,X[:,:2]*0,np.c_[np.tile(k,(len(X),1)),np.full(len(X),al)],M.reshape(-1,3))
+def stones(m,n,rad,s0,s1,cols):
+    for _ in range(n):
+        a=rg.uniform(0,6.28); d=rad*abs(rg.normal(0,.5)); s=float(np.exp(rg.uniform(np.log(s0),np.log(s1)))); P=OCT*(1+rg.normal(0,.17,(10,1)))*[s*rg.uniform(.8,1.3),s,s*rg.uniform(.5,.85)]; t=rg.uniform(0,6.28); c,q=math.cos(t),math.sin(t); P=P@np.array([[c,-q,0],[q,c,0],[0,0,1.]]).T+[d*math.cos(a),d*math.sin(a),s*.18]; k=cols[rg.integers(len(cols))]*rg.uniform(1.25,2.0); F=OF; X=P[F].reshape(-1,3); f=np.arange(len(X)).reshape(-1,3); N=np.repeat(nz(np.cross(X[1::3]-X[::3],X[2::3]-X[::3])),3,0); R_=nz(X-P.mean(0)); N=np.where((N*R_).sum(1,keepdims=True)<0,-N,N); N=nz(N*.75+R_*.45); put(m,X,N,k,0.)
+def sheets(m,n,rad,s0,s1,cols,curl,asp=.62,leafy=False):
+    for _ in range(n):
+        a=rg.uniform(0,6.28); d=rad*abs(rg.normal(0,.5)); L=rg.uniform(s0,s1); w=L*asp*rg.uniform(.7,1.2); u=np.linspace(-.5,.5,5); prof=np.array([.12,.8,1.,.72,.05]) if leafy else np.array([.9,1.,.95,1.,.9]); z=curl*L*(np.abs(u)*2)**1.6*rg.uniform(.3,1.2)+rg.uniform(0,.012); P=np.concatenate([np.stack([u*L,sd*w/2*prof,z+(curl*.35*L*prof if leafy else rg.normal(0,.10,5)*L*curl)],1) for sd in(-1,1)]); t=rg.uniform(0,6.28); c,q=math.cos(t),math.sin(t); P=P@np.array([[c,-q,0],[q,c,0],[0,0,1.]]).T+[d*math.cos(a),d*math.sin(a),.006]; F=np.concatenate([[(i,i+5,i+6),(i,i+6,i+1)] for i in range(4)]); k=cols[rg.integers(len(cols))]*rg.uniform(1.0,1.6); X=P[F].reshape(-1,3); f=np.arange(len(X)).reshape(-1,3); N=np.repeat(nz(np.cross(X[1::3]-X[::3],X[2::3]-X[::3])),3,0); N=np.where(N[:,2:]<0,-N,N); put(m,X,nz(N+[0,0,.5]),k,1.)
+C=lambda *a:[np.array(x) for x in a]; RED=C((.20,.085,.048),(.25,.115,.065),(.16,.075,.045)); GREY=C((.20,.19,.17),(.28,.26,.23),(.13,.125,.12)); DRY=C((.26,.155,.06),(.19,.10,.045),(.32,.22,.09),(.14,.085,.045),(.20,.19,.06)); TRASH=C((.55,.53,.48),(.50,.48,.42),(.42,.12,.08),(.10,.20,.34),(.45,.36,.12),(.12,.12,.13),(.60,.59,.56)); I={}
+for i in range(2): m=MB(i); stones(m,64,.85,.010,.055,RED+GREY); stones(m,2,.7,.04,.065,RED+GREY); G.add(f'SM_L_Stones_{i}',m.merged())
+for i in range(2): m=MB(9+i); sheets(m,58,.95,.045,.10,DRY,.22,.45,True); stones(m,16,.9,.008,.022,RED); G.add(f'SM_L_Leaves_{i}',m.merged())
+for i in range(3): m=MB(20+i); sheets(m,9,.8,.06,.24,TRASH,.35); sheets(m,14,.9,.045,.10,DRY,.3,.45,True); stones(m,18,.85,.008,.03,RED+GREY); G.add(f'SM_L_Trash_{i}',m.merged())
+m=MB(40); stones(m,110,.9,.012,.05,RED); stones(m,5,.55,.035,.06,RED); G.add('SM_L_Crumbs_0',m.merged()); say('MB',round(G.save(OUT+'glb/litter.glb')/1e6,1))
+q0=np.load(OUT+'road_samples.npz',allow_pickle=True); q={k:q0[k] for k in q0.files}; RD=Roads(); X,Y,NX,NY,HW,cl=[q[k] for k in('x','y','nx','ny','hw','c')]; ok=~q['br']&(np.hypot(X,Y)<5030)&(q['seg']!=7591)&(HW>1.)&(cl<11); pr=np.select([cl==0,np.isin(cl,[1,2]),np.isin(cl,[3,4,5])],[.05,.10,.125],.10)*ok; L=[]; T=[]
+for sd in(1,-1):
+    j=np.flatnonzero(rg.random(len(X))<pr); f=np.where(sd>0,q['fL'][j],q['fR'][j]); d=np.where(f>0,-np.abs(rg.normal(0,.28,len(j)))-.12,rg.normal(.05,.55,len(j))); far_=rg.random(len(j))<.12; d=np.where(far_,-rg.random(len(j))*HW[j],d); o=HW[j]+d; T.append(np.stack([X[j]+sd*NX[j]*o,Y[j]+sd*NY[j]*o],1))
+P=np.concatenate(T); x,y=P[:,0],P[:,1]; ii,k,t,l,de=RD.near(x,y,14); e=de.min(1); zr=RD.height(ii,t,l,de,k,.018,x,y); Z=np.load(OUT+'ground.npy',mmap_mode='r'); from scipy.ndimage import map_coordinates; zg=map_coordinates(np.asarray(Z),[(E-y)/ST,(x+E)/ST],order=1); z=np.where(e<.02,zr,zg)+.004; g=e>-9; n=len(x); u=rg.random(n)+.10*undul(x,y,40.); kd=np.select([u<.34,u<.60,u<.80],[0,1,2],3); r=rg.random(n)
+for nm,c,kn,far in(('Stones',0,2,42),('Leaves',1,2,46),('Trash',2,3,52),('Crumbs',3,1,40)):
+    for i in range(kn): j=np.flatnonzero((kd==c)&((r*kn).astype(int)==i)&g); s=rg.uniform(.75,1.35,len(j)); L.append(save(f'litter_{nm}_{i}',f'Litter/SM_L_{nm}_{i}',x[j],y[j],z[j],quat(rg.uniform(0,6.28,len(j))),np.stack([s,s,s],1),coll=0,shadow=0,far=far))
+index('Litter',L); say('pieces',n,'ALLDONE')

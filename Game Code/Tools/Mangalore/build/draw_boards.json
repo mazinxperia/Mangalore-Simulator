@@ -1,0 +1,273 @@
+[
+{
+"kn": "ರೀಚಾರ್ಜ್",
+"en": "RECHARGE",
+"lines": [
+"Mobile  DTH",
+"SIM Cards",
+"Money Transfer",
+"Bill Payment"
+],
+"bg": "#F6D21C",
+"band": "#C3151B",
+"hc": "#FFFFFF",
+"tc": "#16181C",
+"pc": "#B3141C",
+"font": "Arial Black",
+"lf": "Arial"
+},
+{
+"kn": "ಜೆರಾಕ್ಸ್",
+"en": "XEROX",
+"lines": [
+"Print Out",
+"Lamination",
+"Spiral Binding",
+"Scan  E-mail"
+],
+"bg": "#F2F3EE",
+"band": "#154A9C",
+"hc": "#FFFFFF",
+"tc": "#17306B",
+"pc": "#B3141C",
+"font": "Arial Black",
+"lf": "Arial"
+},
+{
+"kn": "ತಾಜಾ ಜ್ಯೂಸ್",
+"en": "FRESH JUICE",
+"lines": [
+"Orange|₹50",
+"Mosambi|₹45",
+"Watermelon|₹35",
+"Lime Soda|₹25"
+],
+"bg": "#FAF6E2",
+"band": "#1F7A33",
+"hc": "#FFF4B0",
+"tc": "#1D3A1E",
+"pc": "#C2410C",
+"font": "Arial Black",
+"lf": "Arial"
+},
+{
+"kn": "ಇಂದಿನ ವಿಶೇಷ",
+"en": "Today's Special",
+"lines": [
+"Neer Dosa|₹50",
+"Fish Meals|₹130",
+"Goli Baje|₹35",
+"Kori Rotti|₹170"
+],
+"bg": "#1D2B25",
+"band": "#12201A",
+"hc": "#F4E7B2",
+"tc": "#F1F0E8",
+"pc": "#F6C945",
+"font": "Segoe Print",
+"lf": "Segoe Print"
+},
+{
+"kn": "ಎಳನೀರು",
+"en": "TENDER COCONUT",
+"lines": [
+"Fresh and Cold",
+"₹40",
+"Also Parcel"
+],
+"bg": "#E9F3D6",
+"band": "#2E6B2B",
+"hc": "#FFFFFF",
+"tc": "#234E1F",
+"pc": "#B3141C",
+"font": "Arial Black",
+"lf": "Arial"
+},
+{
+"kn": "ಚಹಾ ಕಾಫಿ",
+"en": "TEA  COFFEE",
+"lines": [
+"Tea|₹12",
+"Coffee|₹15",
+"Badam Milk|₹30",
+"Bun|₹10"
+],
+"bg": "#FBEBCB",
+"band": "#6B2F14",
+"hc": "#FBE7BE",
+"tc": "#4A200E",
+"pc": "#B3141C",
+"font": "Arial Black",
+"lf": "Arial"
+},
+{
+"kn": "ವಿಶೇಷ ರಿಯಾಯಿತಿ",
+"en": "SALE",
+"lines": [
+"50% OFF",
+"Sarees",
+"Churidars",
+"Kids Wear"
+],
+"bg": "#FFE14A",
+"band": "#C8102E",
+"hc": "#FFFFFF",
+"tc": "#B00E27",
+"pc": "#111111",
+"font": "Arial Black",
+"lf": "Arial"
+},
+{
+"kn": "ಹೊಲಿಗೆ",
+"en": "TAILORING",
+"lines": [
+"Blouse",
+"Churidar",
+"School Uniform",
+"Alteration"
+],
+"bg": "#F4E9F2",
+"band": "#6A1B63",
+"hc": "#FFFFFF",
+"tc": "#4B1246",
+"pc": "#B3141C",
+"font": "Arial Black",
+"lf": "Arial"
+},
+{
+"kn": "ಕೇಕ್ ಬೇಕರಿ",
+"en": "FRESH CAKES",
+"lines": [
+"Birthday Cakes",
+"Puffs|₹25",
+"Bread|₹45",
+"Khara Bun|₹15"
+],
+"bg": "#FFF1F0",
+"band": "#B81D4E",
+"hc": "#FFFFFF",
+"tc": "#5B1230",
+"pc": "#B3141C",
+"font": "Arial Black",
+"lf": "Arial"
+},
+{
+"kn": "ಟಿಕೆಟ್ ಬುಕಿಂಗ್",
+"en": "TICKETS",
+"lines": [
+"Bus",
+"Train",
+"Flight",
+"Tour Packages"
+],
+"bg": "#EAF4FB",
+"band": "#0B5C8E",
+"hc": "#FFFFFF",
+"tc": "#0A3F63",
+"pc": "#B3141C",
+"font": "Arial Black",
+"lf": "Arial"
+},
+{
+"kn": "ಬಿರಿಯಾನಿ",
+"en": "BIRYANI",
+"lines": [
+"Chicken|₹140",
+"Mutton|₹210",
+"Egg|₹90",
+"Ghee Rice|₹80"
+],
+"bg": "#FFF3D6",
+"band": "#D2500B",
+"hc": "#FFF6D8",
+"tc": "#5A2205",
+"pc": "#B3141C",
+"font": "Arial Black",
+"lf": "Arial"
+},
+{
+"kn": "ಮಲ್ಲಿಗೆ ಹೂವು",
+"en": "FLOWERS",
+"lines": [
+"Jasmine",
+"Garlands",
+"Rose",
+"Pooja Items"
+],
+"bg": "#F3FAEE",
+"band": "#2C7A4B",
+"hc": "#FFFFFF",
+"tc": "#A3195B",
+"pc": "#B3141C",
+"font": "Arial Black",
+"lf": "Arial"
+},
+{
+"kn": "ಆನ್ ಲೈನ್ ಸೇವೆ",
+"en": "ONLINE CENTRE",
+"lines": [
+"PAN Card",
+"Passport Form",
+"Exam Results",
+"Passport Photo"
+],
+"bg": "#FFFFFF",
+"band": "#E07B0A",
+"hc": "#FFFFFF",
+"tc": "#143C73",
+"pc": "#B3141C",
+"font": "Arial Black",
+"lf": "Arial"
+},
+{
+"kn": "ಐಸ್ ಕ್ರೀಂ",
+"en": "ICE CREAM",
+"lines": [
+"Cone|₹30",
+"Gadbad|₹110",
+"Falooda|₹90",
+"Family Pack"
+],
+"bg": "#E8F6FA",
+"band": "#D43B73",
+"hc": "#FFFFFF",
+"tc": "#20426B",
+"pc": "#B3141C",
+"font": "Arial Black",
+"lf": "Arial"
+},
+{
+"kn": "ತರಕಾರಿ",
+"en": "VEGETABLES",
+"lines": [
+"Tomato|₹30",
+"Onion|₹35",
+"Potato|₹32",
+"Beans|₹60"
+],
+"bg": "#F7F7EC",
+"band": "#3B7D1E",
+"hc": "#FFFFFF",
+"tc": "#27430F",
+"pc": "#B3141C",
+"font": "Arial Black",
+"lf": "Arial"
+},
+{
+"kn": "ಕೀಲಿ ಕೈ",
+"en": "KEYS MADE",
+"lines": [
+"Car  Bike  House",
+"Lock Repair",
+"Umbrella Repair",
+"Bag Repair"
+],
+"bg": "#F5C518",
+"band": "#1B1B1D",
+"hc": "#F5C518",
+"tc": "#1B1B1D",
+"pc": "#B3141C",
+"font": "Arial Black",
+"lf": "Arial"
+}
+]

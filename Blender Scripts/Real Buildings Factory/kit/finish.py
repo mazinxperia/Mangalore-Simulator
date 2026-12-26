@@ -1,0 +1,10 @@
+"""Last part of every recipe: dirt pictures, letters, saving, street and pictures. Runs inside build.py"""
+# ---------------------------------------------------------------- finish
+[M.done(S) for M in (V, G, Z) if M.f]; tidy_round(); finish_sheets(S); lm = {}
+for k, g, s0, z0, w, h, d, c in LET:
+    X_ = [p[0] for l in LT[k] for p in l]; Y_ = [p[1] for l in LT[k] for p in l]; r = (max(X_) - min(X_)) / max(1e-6, max(Y_) - min(Y_)); w1 = min(w, h * r); c in lm or lm.__setitem__(c, plain('let_' + c, alb(c, .85), .35, vary=.04)); letters('letters', LT[k], lm[c], S['alu_grey'], g, s0 + (w - w1) / 2, z0 + (h - w1 / r) / 2, w=w1, thick=.07, d=d)
+OB_ = [o for o in sc.collection.objects if o.type == 'MESH']; LF = [o for o in OB_ if o.name.startswith('outside')]; OB_ = [o for o in OB_ if o not in LF]      # bikes, chairs, plants stand apart: the game has its own
+ST = dict(placed=len(OB_), stored=len({o.data.name for o in bpy.data.objects if o.type == 'MESH'}), faces=sum(len(o.data.polygons) for o in OB_), life=sum(len(o.data.polygons) for o in LF), own=sum(len(m.polygons) for m in {o.data for o in OB_}), kit={k: v for k, v in COUNT.items() if k.startswith('kit')}); print('RESULT', json.dumps(ST)); dump(ST, D + '/built.json')
+col = bpy.data.collections.new('building'); sc.collection.children.link(col); lfc = bpy.data.collections.new('life'); sc.collection.children.link(lfc); [(sc.collection.objects.unlink(o), (lfc if o.name.startswith('outside') else col).objects.link(o)) for o in list(sc.collection.objects)]
+if not QUICK: bpy.context.preferences.filepaths.save_version = 0; bpy.ops.wm.save_as_mainfile(filepath=f'{D}/model.blend', compress=True)
+import scene; P = dict(camera=F.get('camr') or F['camera'], size=F['size'], fence=F.get('fence')); scene.make(dict(P=P, S=S, EXT=(L0, R0, H, DEP), YF=YF - po, R=R, SEA=ID == 'P157', PETROL=F.get('recipe') == 'petrol', SHOP=F.get('recipe') == 'shop', QUICK=QUICK, GPU=GPU, PLANT=SILL, Q=[dict(k='door', b=[e - 2, e + 2, 0, 3])], D=D, ROOT=ROOT, H=H))

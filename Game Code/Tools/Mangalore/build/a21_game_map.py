@@ -1,0 +1,23 @@
+"""Map of the city as it stands in the game. args: <pylib> <out.jpg>"""
+import sys; sys.path[:0]=[sys.argv[1],__file__.rsplit('\\',1)[0].rsplit('/',1)[0]]
+from mlib import *; from PIL import Image,ImageDraw,ImageFont; import math
+H=5600; k=H/10160.; P=lambda x,y:((x+E)*k,(E-y)*k); F=lambda s,b=1:ImageFont.truetype('C:/Windows/Fonts/'+('arialbd.ttf' if b else 'arial.ttf'),s)
+Z=np.load(OUT+'ground.npy')[::2,::2]; chm=np.load(OUT+'chm.npy')[::2,::2]; wm=np.unpackbits(np.load(OUT+'water.npz')['mask'],count=N*N).reshape(N,N)[::2,::2]; gy,gx=np.gradient(Z,2.5); sh=np.clip(.9-(gx*.8-gy*.8)*.8,.55,1.15); t=np.clip((Z+16)/110,0,1)[...,None]; c=(np.array([226,232,204])*(1-t)+np.array([206,176,132])*t); g=(chm>4)[...,None]; c=np.where(g,c*.55+np.array([96,140,72])*.45,c)*sh[...,None]; c[wm>0]=(128,178,214); im=Image.fromarray(c.clip(0,255).astype('u1')).resize((H,H),Image.BILINEAR); d=ImageDraw.Draw(im)
+r0=np.load(OUT+'roads.npz',allow_pickle=True); r={q:r0[q] for q in r0.files}; CL=list(r['CL']); W=dict(trunk=15,primary=13,secondary=11,tertiary=9,rail=4); col=dict(trunk=(244,150,70),primary=(250,196,90),secondary=(250,220,130),tertiary=(255,250,235),rail=(70,70,80))
+for ps in(0,1):
+    for s in np.argsort([-['trunk','primary','secondary','tertiary'].index(CL[c]) if CL[c] in W and CL[c]!='rail' else -9 for c in r['C']]):
+        n=CL[r['C'][s]]; i=r['I'][r['off'][s]:r['off'][s+1]]; w=W.get(n,4); L=[P(r['X'][j],r['Y'][j]) for j in i]
+        if len(L)>1 and max(abs(r['X'][i[0]]),abs(r['Y'][i[0]]))<6000: d.line(L,fill=(120,110,100) if ps==0 else col.get(n,(255,255,255)),width=w+3 if ps==0 else w)
+p0=np.load(OUT+'plan.npz'); p={q:p0[q] for q in p0.files}; KC=dict(tile=(176,72,48),flat=(150,132,116),villa=(168,146,120),shed=(140,130,124),shop=(60,110,190),office=(40,80,160),flats=(120,96,150),inst=(60,140,120),factory=(110,110,116),church=(220,60,140),temple=(226,120,20),mosque=(20,150,90))
+for i in np.flatnonzero(p['arch']>=0): c_,s_=math.cos(p['yaw'][i]),math.sin(p['yaw'][i]); a,b=p['a'][i]/2,p['b'][i]/2; d.polygon([P(p['x'][i]+u*c_-v*s_,p['y'][i]+u*s_+v*c_) for u,v in((-a,-b),(a,-b),(a,b),(-a,b))],fill=KC.get(str(p['kind'][i]),(140,130,120)))
+C=H/2; [d.line([(C+5000*k*math.cos(math.radians(v)),C+5000*k*math.sin(math.radians(v))) for v in(u,u+1.2)],fill=(30,50,120),width=8) for u in range(0,360,2)]
+def T(x,y,t,s,c_,b=1): d.text((x,y),t,font=F(s,b),fill=c_,anchor='mm',stroke_width=7,stroke_fill='white')
+BC=dict(ioc=(240,90,20),hp=(20,60,160),bp=(230,180,0),shell=(220,30,34),mrpl=(20,130,60),jio=(0,130,60))
+for q in json.load(open(OUT+'pumps.json')): x,y=P(q['x'],q['y']); d.ellipse([x-30,y-30,x+30,y+30],fill=BC[q['brand']],outline='white',width=6); d.text((x,y),'P',font=F(38),fill='white',anchor='mm')
+quiet=im.copy(); ImageDraw.Draw(quiet).polygon([(C,C-30),(C+25,C+19),(C-25,C+19)],fill=(30,80,200),outline='white')      # without names: for the small map in the corner
+for nm,la,lo in(('Pumpwell',12.8712,74.8640),('Kankanady',12.8655,74.8565),('Hampankatta',12.8700,74.8420),('Kadri',12.8880,74.8570),('Nanthoor',12.8868,74.8660),('Padil',12.8735,74.8900),('Kulshekar',12.8890,74.8860),('Maroli',12.8785,74.8790),('Bajal',12.8530,74.8800),('Jeppu',12.8510,74.8490),('Bunder',12.8620,74.8330),('Urwa',12.8960,74.8380),('Bejai',12.8870,74.8430),('Bendoorwell',12.8760,74.8580),('Netravati river',12.8395,74.8620)): T(*P(*ll2xy(np.array([lo,la]))),nm,78,(20,24,60))
+d.polygon([(C,C-30),(C+25,C+19),(C-25,C+19)],fill=(30,80,200),outline='white'); T(C,C+62,'NorthernSky City',72,(30,80,200)); 
+if 'texture' in sys.argv: quiet.resize((4096,4096),Image.LANCZOS).save(OUT+'tex/T_MG_MapQuiet_D.png'); im.resize((4096,4096),Image.LANCZOS).save(OUT+'tex/T_MG_Map_D.png'); a=Image.new('RGBA',(256,256),(0,0,0,0)); q=ImageDraw.Draw(a); q.polygon([(128,14),(214,226),(128,176),(42,226)],fill=(236,28,36,255),outline=(255,255,255,255)); q.line([(128,14),(214,226),(128,176),(42,226),(128,14)],fill=(255,255,255,255),width=14); a.resize((128,128),Image.LANCZOS).save(OUT+'tex/T_MG_Arrow_D.png')
+o=Image.new('RGB',(H,H+260),'white'); o.paste(im,(0,0)); d=ImageDraw.Draw(o); x=60
+for nm,c_ in(('Tile house',KC['tile']),('House',KC['flat']),('Shop',KC['shop']),('Flats',KC['flats']),('School, hospital',KC['inst']),('Church',KC['church']),('Temple',KC['temple']),('Mosque',KC['mosque']),('Trees',(96,140,72)),('Petrol pump',(240,90,20))): d.rectangle([x,H+80,x+60,H+140],fill=c_); d.text((x+80,H+110),nm,font=F(62,0),fill=(30,30,30),anchor='lm'); x+=int(d.textlength(nm,font=F(62,0)))+170
+d.text((60,H+215),'Data: OpenStreetMap, Overture, Google Open Buildings, GEDTM30, Meta/WRI tree heights',font=F(44,0),fill=(120,120,126),anchor='lm'); o.save(sys.argv[2],quality=86); print(o.size)

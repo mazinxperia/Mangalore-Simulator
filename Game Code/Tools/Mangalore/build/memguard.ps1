@@ -1,0 +1,4 @@
+# closes MY UnrealEditor before Windows runs out of memory. args: minutes, least free commit in GB
+param([int]$min=60,[double]$gb=2.5); $end=(Get-Date).AddMinutes($min); $low=99; $log="$env:TEMP\memguard.txt"; "start $(Get-Date -f T)" | Set-Content $log
+while((Get-Date) -lt $end){ $o=Get-CimInstance Win32_OperatingSystem; $c=$o.FreeVirtualMemory/1MB; if($c -lt $low){ $low=$c; $p=Get-Process UnrealEditor,UnrealEditor-Cmd -EA Ignore | Select-Object -First 1; "$(Get-Date -f T) lowest free commit $([math]::Round($c,1)) GB, free RAM $([math]::Round($o.FreePhysicalMemory/1MB,1)), Unreal $([math]::Round($p.PrivateMemorySize64/1GB,1)) GB" | Add-Content $log }
+  if($c -lt $gb){ Get-Process UnrealEditor,UnrealEditor-Cmd -EA Ignore | Stop-Process -Force; "STOPPED UNREAL at $c GB" | Add-Content $log; break }; Start-Sleep 2 }

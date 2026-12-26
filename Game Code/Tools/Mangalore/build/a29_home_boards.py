@@ -1,0 +1,8 @@
+"""The two old big boards at the entrance get a drawn hoarding on the side of the road. -> glb/home_boards.glb"""
+import sys; sys.path[:0]=[sys.argv[1],__file__.rsplit('\\',1)[0].rsplit('/',1)[0]]
+from mlib import *; D=glb_load(MOD+'City_Shops.glb'); G=GLB(); O=[]
+for key,k,road in(('SM_Billboard_A_Namma_Mangaluru_print',9,(-245.,98.)),('SM_Billboard_B_sale_print',0,(-252.,134.))):
+    P=np.concatenate([p[1] for n,pr in D.items() if n.startswith(key) for p in pr]).astype(float); X=np.stack([P[:,0],-P[:,2],P[:,1]],1); X=X[np.hypot(X[:,0],X[:,1])>5]; c=X.mean(0); q=X[:,:2]-c[:2]; u=np.linalg.svd(q,full_matrices=False)[2][0]; n=np.array([-u[1],u[0]]); n*=np.sign(n@(np.array(road)-c[:2])); u=np.array([-n[1],n[0]])     # u = to the right for someone who looks at it from the road
+    w=np.abs(q@u).max(); z0,z1=X[:,2].min(),X[:,2].max(); m=c[:2]+n*.09; A=[(*(m-u*w),z0),(*(m+u*w),z0),(*(m+u*w),z1),(*(m-u*w),z1)]; v0,v1=(k//4)/8,(k//4+1)/8; u0,u1=(k%4)/4,(k%4+1)/4
+    f=np.cross(np.subtract(A[1],A[0]),np.subtract(A[2],A[0])); ok=f[:2]@n>0; F=[(0,1,2),(0,2,3)] if ok else [(0,2,1),(0,3,2)]; O.append(dict(P=np.array(A),F=np.array(F),UV=np.array([(u0,v1),(u1,v1),(u1,v0),(u0,v0)]) if ok else np.array([(u1,v1),(u0,v1),(u0,v0),(u1,v0)]))); print(key,'middle',c.round(1),'wide',round(2*w,1),'high',round(z1-z0,1),'looks to',n.round(2))
+P=np.concatenate([o['P'] for o in O]); F=np.concatenate([o['F']+4*i for i,o in enumerate(O)]); G.add('SM_Home_Boards',[dict(mat='Sign_Ads',P=P,F=F,UV=[np.concatenate([o['UV'] for o in O])],C=np.ones((len(P),4)))]); G.save(OUT+'glb/home_boards.glb'); say('ALLDONE')

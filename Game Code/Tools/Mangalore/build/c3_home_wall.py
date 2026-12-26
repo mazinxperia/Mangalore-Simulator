@@ -1,0 +1,5 @@
+# Unreal without a window: puts the compound wall of NorthernSky City (a136_home_wall.py, mesh Walls/Home/SM_HomeWall) into the city level
+import unreal
+les=unreal.get_editor_subsystem(unreal.LevelEditorSubsystem); eas=unreal.get_editor_subsystem(unreal.EditorActorSubsystem); unreal.SystemLibrary.execute_console_command(None,'grass.Enable 0'); print('MGX open',les.load_level('/Game/Mangalore/Maps/Mangalore'))
+[eas.destroy_actor(a) for a in list(eas.get_all_level_actors()) if a.get_actor_label()=='MG_HomeWall']; m=unreal.load_asset('/Game/Mangalore/Meshes/HomeWall/SM_HomeWall'); a=eas.spawn_actor_from_class(unreal.StaticMeshActor,unreal.Vector(0,0,0)); a.set_actor_label('MG_HomeWall'); a.set_folder_path('Game'); a.static_mesh_component.set_static_mesh(m)
+print('MGX material',[str(s.material_slot_name)+' '+(s.material_interface.get_name() if s.material_interface else 'NONE') for s in m.get_editor_property('static_materials')],a.static_mesh_component.get_collision_enabled()); print('MGX saved',les.save_current_level())

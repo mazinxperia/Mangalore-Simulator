@@ -1,0 +1,32 @@
+"""form.json for buildings that are not measured from the photo (shops, petrol pumps, churches, temples ...): size, camera, colours
+python synth.py <ids>"""
+import sys, os, math; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.dirname(HERE)]; from common import *; from form import MAIN0
+def camera(w, h, px=.62, far=None, size=(1600, 1067), lens=26):
+    d = far or max(9., min(w * .85, 22 + w * .34), h * 1.15); x = w * px + d * .30; y = 1.65; f = lens / 36 * size[0]; return dict(x=x, y=y, dist=d, f=f, cx=size[0] / 2, cy=size[1] / 2, yaw=math.atan2(w * .47 - x, d), pitch=math.atan2(h * .46 - y, math.hypot(d, x - w * .47)) * .92, roll=0.)
+def make(i, recipe, w, h, dp, wall='#d8d0c0', hint=None, **k):
+    D = f'{WORK}/{i}/kit'; os.makedirs(D, exist_ok=True); s = (1600, 1067); A = dict(wall_colour='cream', age=k.pop('age', 'a few stains'), glass=k.pop('gl', 'dark'), frames='white', curtains='light curtains', grills='no'); F = dict(id=i, recipe=recipe, hint=hint or {}, blocks=[dict(x0=0., x1=w, z1=h, f=0., lev=0, rows=[], glass=[], bands=[], fields=[], ribs=None, col=wall, cap=None, gable=None)], signs=[], seen={q: [] for q in ('bar', 'canopy', 'door', 'pillar', 'railing', 'ac', 'shutter', 'balcony')}, floor=3.5, left=0., right=w, depth=dp, main=MAIN0, answers=A, white=None, size=s, photo=(load(D + '/pick.json') or {}).get('best') or 0, camera=camera(w, h, **{q: k.pop(q) for q in ('px', 'far', 'lens') if q in k}), fence=None, **k); dump(F, D + '/form.json'); return F
+def shop(i): C = load(HERE + '/shops.json')[i]; h = C.get('g', 3.6) + (C['n'] - 1) * 3.4 + 1.; return make(i, 'shop', C['w'], h, max(9., C['w'] * .7), C['wall'], age='new and clean' if C.get('skin') in ('panel', 'stone') else 'a few stains', gl=C.get('gl', 'dark'))
+SIZE = dict(P041=(23, 26, 38, '#e8d49c'), P042=(25, 22, 40, '#f0ddb0'), P044=(28, 25, 44, '#cdd2d0'), P045=(19, 21, 50, '#f2e8d2'), P046=(15, 19, 40, '#f3f2ed'), P047=(25, 20, 41, '#a9bfcd'), P218=(15, 19, 32, '#a2b3b0'))
+SPEC = dict(**{i: ('petrol', 19., 7., 22., '#e6e4dc') for i in (load(HERE + '/petrol.json') or {})}, P230=('temple', 11, 17, 54, '#3f74b5'), P231=('temple', 12, 15, 10, '#d8a21c'), P232=('temple', 13, 24, 30, '#c58f3c'), P234=('temple', 42, 13, 11, '#8fa5ae'), P163=('mosque', 13, 14, 46, '#e9e4d6'), P166=('clock', 6.4, 21, 6.4, '#8a4a35'), P038=('shed', 58., 7., 51., '#e6e4dc'), P039=('shed', 50., 7., 34., '#e6e4dc'), P157=('shed', 46., 9., 26., '#e6e4dc'), P043=('landmark', 30., 21., 27., '#b5a994'), P096=('landmark', 110., 22., 42., '#ecebe6'))
+def church(i): w, h, d, c = SIZE[i]; return make(i, 'church', w, h, d, c, age='a few stains', far=h * 1.35, lens=24)
+def eye(i):
+    """plan written by eye (eye.py) -> the same kind of form.json as a measured one"""
+    from eye import EYE; E = EYE[i]; fl = E['fl']; Q = E['parts']; w = max(q['x1'] for q in Q); L = sorted({q['f'] for q in Q}); top = lambda q: q.get('z1') or q['n'] * fl + 1.; H = max(top(q) for q in Q); far = max(w * .62, H * 1.25, 13.) if w > 40 else max(w * .85, H * 1.3, 11.)
+    F = make(i, 'block', w, H if not E.get('rnd') else H + 18, E['dp'], E['c'], {k: v for k, v in dict((load(HERE + '/hints.json') or {}).get(i, {}), **E.get('h', {})).items() if k not in ('one', 'glass', 'stripes', 'blank')}, far=far + max(L), lens=24); F['floor'] = fl; F['answers'].update(E.get('a', {})); F['tx'] = E.get('tx'); F['rnd'] = E.get('rnd'); B = []
+    for q in Q:
+        ww, wh, st = q['w']; z1, x0, x1 = top(q), q['x0'], q['x1']; W = x1 - x0; fz = q.get('fl', fl); m = max(1, int((W - .9) / st)); at = [x0 + o for o in q['only']] if q.get('only') else [(x0 + x1) / 2 + (k - (m - 1) / 2) * st for k in range(m)]; zs = q.get('rowz') or [fz * k + (1. if wh < 1.9 else .75) for k in range(q['n'])]; zs = zs[1:] if q.get('rows1') else zs[:1] if q.get('rowsn') else zs; col = q.get('c') or E['c']
+        b = dict(x0=x0, x1=x1, z1=z1, f=q['f'], lev=L.index(q['f']), rows=[dict(z0=z, z1=z + wh, ribbon=ww > .84 * st, w=[[x - ww / 2, x + ww / 2] for x in at]) for z in zs if z + wh < z1 - .2], glass=[], bands=[list(t) for t in q.get('bands', [])], fields=[], ribs=None, col=col, cap=None, gable=q.get('gab'), blank=q.get('blank'), nocorr=q.get('nocorr'), box=q.get('box'), slat=q.get('slat'), merl=q.get('merl'), fin=q.get('fin'), zz=q.get('zz'), post=q.get('post'), archw=q.get('archw'), bal=q.get('bal'))
+        if q.get('band'): b['bands'] += [[fz * k - .32, fz * k + .10, q['band']] for k in range(1, q['n'] + 1) if fz * k + .1 < z1 - .1]
+        if q.get('band0'): b['bands'].append([0., 1.5, q['band0']])
+        b['fields'] = [[x0 + W * a, x0 + W * c, z1 * d, z1 * e, h] for a, c, d, e, h in q.get('fld', [])]; b['glass'] = [[x0 + W * a, x0 + W * c, max(0, fz * d) if not q.get('glz') else q['glz'][0], fz * e if not q.get('glz') else q['glz'][1]] for a, c, d, e in q.get('gl', [])]
+        if q.get('rib'): g = [(p[1] + r[0]) / 2 for rr in b['rows'][:1] for p, r in zip(rr['w'], rr['w'][1:])]; b['ribs'] = dict(x=[x0 + .25] + g + [x1 - .25], w=.42, z0=0., z1=z1, col=q['rib'])
+        if q.get('ribx'): b['ribs'] = dict(x=[x if x > x0 else x0 + x for x in q['ribx']], w=.62, z0=0., z1=q.get('ribh') or z1, col=q['ribc'], high=q.get('ribh'))
+        if q.get('grid'): b['ribs'] = dict(x=[(p[1] + r[0]) / 2 for p, r in zip(b['rows'][0]['w'], b['rows'][0]['w'][1:])], w=.30, z0=0., z1=z1, col=None)
+        b['figs'], b['pil'], b['lou'], b['bx'], b['dia'], b['flat'], b['stepg'], b['dst'] = q.get('figs'), q.get('pil'), q.get('lou'), q.get('bx'), q.get('dia'), q.get('flat'), q.get('stepg'), q.get('dst'); B.append(b)
+    if E.get('h', {}).get('edge'): F['edge'], F['overhang'] = E['h']['edge'], .8
+    F['photo'] = E.get('ph', F['photo']); F['blocks'] = B; F['left'], F['right'] = min(b['x0'] for b in B), w
+    if E.get('sign'): s = E.get('sb') or [.22, .78, fl * Q[0]['n'] - .5, fl * Q[0]['n'] + .8]; F['signs'] = [dict(b=[w * s[0], w * s[1], s[2], s[3]], lay=B[E.get('sl', 0)]['lev'] if E.get('sl') is not None else 0, n=0, bg=E['sign'], fg='#ffffff', kind='board', lines=[], logo=False)]
+    dump(F, f'{WORK}/{i}/kit/form.json')
+if __name__ == '__main__':
+    Z = load(HERE + '/shops.json'); from eye import EYE
+    for i in sys.argv[1:]: eye(i) if i in EYE else shop(i) if i in Z else church(i) if i in SIZE else make(i, *SPEC[i][:5], far=15. if i in ('P038', 'P039') else 24. if i == 'P157' else SPEC[i][2] * 1.3 if SPEC[i][1] < 30 else None, lens=24) if i in SPEC else eye(i)

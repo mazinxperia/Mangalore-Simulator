@@ -1,0 +1,4 @@
+# Unreal, silent mode, no level needed: only the numbers of the 13 moods (moods.py) into BP_DayTime
+import unreal,sys,json,importlib,re
+R=unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()); sys.path.insert(0,R+'Tools/Mangalore/build'); q=open(R+'Tools/Mangalore/build/u100_moods.py',encoding='utf-8').read(); import moods; importlib.reload(moods); ROW=moods.rows()
+T={f'{i}.{k}':float(v) for i,(_,_,r) in enumerate(ROW) for k,v in r.items()}; X=unreal.load_asset('/Game/Mangalore/Player/BP_DayTime'); d=unreal.get_default_object(X.generated_class()); o=d.get_editor_property('T'); ch=[(k,round(o[k],3),round(v,3)) for k,v in T.items() if k in o and abs(o[k]-v)>1e-3]; d.modify(); d.set_editor_property('T',T); unreal.EditorAssetLibrary.save_loaded_asset(X,False); json.dumps(dict(numbers=len(T),before=len(o),changed=len(ch),some=ch[:8]))

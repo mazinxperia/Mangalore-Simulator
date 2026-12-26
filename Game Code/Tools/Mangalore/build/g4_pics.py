@@ -1,0 +1,6 @@
+"""Full-screen pictures from the running game. args: <scratch with winshot.ps1> <pylib> out.jpg cols name|x,y,zfeet,yaw,pitch ... (yaw: 0 = east, 90 = north)"""
+import sys,os,time,subprocess; D=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[D,sys.argv[2]]; from game import G; import numpy as np; from PIL import Image
+S=sys.argv[1]; g=G(); cmd=lambda c:g.call('Engine.ConsoleSubsystem','RunConsoleCommand',{'command':c}); Z=np.load(D+'/../../../SourceFiles/Mangalore/ground.npy',mmap_mode='r'); I=[]
+for a in sys.argv[5:]:
+    n,v=a.split('|'); v=v.split(','); x,y=float(v[0]),float(v[1]); z=float(Z[int(round((5080-y)/1.25)),int(round((x+5080)/1.25))])+.3 if v[2]=='g' else float(v[2]); cmd('BugItGo %.0f %.0f %.0f %.1f %.1f 0'%(x*100,-y*100,z*100+110,float(v[4]),-float(v[3]))); time.sleep(4.5); p=f'{S}/pic_{n}.jpg'; subprocess.run(['powershell.exe','-NoProfile','-ExecutionPolicy','Bypass','-File',S+'/winshot.ps1','-out',p],capture_output=True); I.append(Image.open(p).convert('RGB'))
+c=int(sys.argv[4]); w=1900//c; h=round(w*I[0].height/I[0].width); o=Image.new('RGB',(w*c,h*(-(-len(I)//c)))); [o.paste(m.resize((w,h),Image.LANCZOS),((i%c)*w,(i//c)*h)) for i,m in enumerate(I)]; o.save(sys.argv[3],quality=90); print(o.size)

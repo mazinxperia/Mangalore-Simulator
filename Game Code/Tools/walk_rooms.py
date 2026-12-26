@@ -1,0 +1,8 @@
+"""after 94_ue_walk_map.py: says for every place in the compound whether the man can get there"""
+import json,math,os
+P=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); d=json.load(open(P+'/Saved/Shots/walk_map.json')); st=d['step']; C=[(i*st,j*st,z) for i,j,z in d['cells']]; u=(28/32.861,-17.2/32.861); BK=lambda x,y:(-72+u[0]*x-u[1]*y,50.2+u[1]*x+u[0]*y); FR=lambda x,y:(-76.6+x,30+y)
+R={'club lobby':(*FR(4,3),-6.4),'games room':(*FR(15,4),-6.4),'club stairs up':(*FR(26.9,1.0),-2.95),'snooker':(*FR(5,1),-2.95),'foosball hall':(*FR(17.5,3),-2.95),'garden between':(-68,44,-6.4),'party hall':(*BK(7,1),-6.4),'table tennis':(*BK(18,1.4),-6.4),'club hall':(-54,37,-6.4),'red corridor':(-64,42,-2.95),'club entrance G':(*FR(27.2,1.1),.05),'pool door G':(*FR(20.8,1.1),.05),'ladies B1':(*BK(19.6,4),-2.95),'gents B1':(*BK(21.9,3.4),-2.95),'ladies pool':(*FR(18.6,6),.54),'gents pool':(*FR(16.1,6),.54),'squash':(*BK(27,4),-6.4),'gym':(*BK(5.2,4.4),-2.95),'yoga':(*BK(14.5,4),-2.95),'changing rooms':(-82,42,-6.4),'pool deck':(-80,46,.06),'roof garden':(-66,35,.5),'back roof garden':(*BK(16,4),.5),'parking upper':(0,12,-3.55),'parking lower':(0,12,-7.05),'gate':(-105,25,-6.4),'football':(112,-45,0),'basketball':(82,-62,0),'lobby A':(5,0,0),'lobby B':(75,-26,0),'lobby C':(154,-62,0),'supermarket':(5.8,-13,0)}
+bad=[]
+for n,(x,y,z) in R.items():
+    m=min(C,key=lambda c:(c[0]-x)**2+(c[1]-y)**2+4*(c[2]-z)**2); q=math.dist(m,(x,y,z)); q>1.2 and bad.append(n)
+print('reached',len(R)-len(bad),'of',len(R),'| not reached:',bad,'| cells',len(C),'deep drops',len([1 for x,y,z,l in d['drops'] if z-l>1.3]),'holes',len(d['holes']))

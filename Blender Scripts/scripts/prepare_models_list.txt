@@ -1,0 +1,649 @@
+# folder | short name | role | where | settings
+#   b triangles, t largest picture, s scale, h/len wanted height/length in m, rx ry rz turn in degrees, wall=1 origin at the back, split=objs|clu:gap|re:..|col pieces,
+#   lod which detail level of the maker, keep/drop object names, soft=1 round thing, mode=bake|keep|s2a, tint/gain/sat colour, off=1 not made, bad=why it is not usable, note
+#   ! piece | why it is not usable          ~ piece | role | where | note   (corrections for single pieces, the piece name may be a pattern)
+! window_scan_b | red Chinese writing on the wall below the window
+! grass_tuft_[ef] | blades too broad, look like lettuce from near
+! cafe_set_a | same chair as cafe_set_b, looks the other way
+! wall_cable_ag | European sockets
+! grass_dry_tall | hair-thin stalks on almost empty cards, hardly visible
+~ facade_b_[d-f] | window |  | two windows side by side in one piece
+~ facade_b_[a-c] | door | 
+~ facade_a_d | shutter | 
+~ facade_a_[a-c] | door | 
+
+@Plants and grass | b=900 t=1024
+grass_medium_01 | grass_large | grass | street,yard,park | keep="^grass_medium_01_large_[a-z]_LOD" split=objs tex=grass_medium tint=grass b=1000
+grass_medium_01 | grass_mid | grass | street,yard,park | keep="^grass_medium_01_mid_[a-z]_LOD" split=objs tex=grass_medium tint=grass b=700
+grass_medium_01 | grass_low | grass | street,yard,park | keep="^grass_medium_01_small_[a-z]_LOD" split=objs tex=grass_medium tint=grass b=600
+grass_medium_01 | grass_seed | grass | street,yard,park | keep="^grass_medium_01_tall_[a-z]_LOD" split=objs tex=grass_medium tint=grass b=400
+grass_medium_01 | grass_mixed | grass | street,yard,park | keep="^grass_medium_01_(small|mid|tall|tiny)_[a-z]_LOD" patch=13:0.46:3 tex=grass_medium tint=grass b=2300
+grass_medium_02 | grass_blades | grass | street,yard,park | keep="_[a-e]$" split=objs
+grass_bermuda_01 | grass_lawn | grass | street,yard,park | keep=_static$ drop=dead patch=38:0.36:4 tint=grass
+Grass_0b73 | grass_tuft | grass | street,yard,park | split=objs tpl=9
+Grass_7044 | grass_flat | grass | street,yard,park | keep="^(1.001|2.004)$" split=objs tint=grass
+Grass_cluster_edf5 | grass_dry_tall | grass | street,yard | b=1200
+High_grass_clump_973a | grass_clump_wide | grass | street,yard,park | h=.42 tint=grass
+Small_Grass_6f09 | grass_short_patch | grass | street,yard,park | h=.11 b=1500 tint=grass
+Small_Grass_Patch_61df | grass_thin | grass | street,yard,park |
+Realistic_grass_clump_6fb0 | grass_clump_green | grass | street,yard,park | leaf=.
+Wild_Grass_Patch_2_e360 | grass_tall_a | grass | street,yard,park | leaf=. b=2400 tint=.11,.18,.045
+Wild_Grass_Patch_3_be15 | grass_tall_b | grass | street,yard,park | leaf=. b=2400 tint=.11,.18,.045
+Uncut_summer_grass_for_scettering_9b40 | grass_uncut | grass | street,yard,park | keep=^uncut_grass patch=3:0.2:4 card=0 tpl=20 b=1020
+Small_bush_plant_0967 | grass_fountain | grass | yard,park | b=9000
+nettle_plant | weed_tall | plant | street,yard,park | keep="_(tall|medium)_" split=objs s=2.4 b=2200
+nettle_plant | weed_small | plant | street,yard,park | keep="_small_" split=objs s=1.6 b=700 tex=weed_tall
+weed_plant_02 | weed_broad | plant | street,yard,park | split=objs
+Weed_plant_for_scattering_22e6 | weed_round | plant | street,yard,park | keep=weed_for_scatter leaf=. patch=4:0.4:3 tint=.09,.16,.035
+shrub_01 | bush_broadleaf | bush | street,yard,park | patch=7:0.5:3 s=2.2 b=9000 tex=shrub_a
+shrub_04 | bush_roundleaf | bush | street,yard,park | patch=6:0.45:3 s=2.6 b=9000 tex=shrub_d
+shrub_sorrel_01 | clover | plant | street,yard,park | leaf=. patch=7:0.24:3 b=900
+fern_02 | fern | plant | yard,park,wall | split=objs
+dandelion_01 | dandelion | flower | yard,park,street | split=objs
+Pile_of_Autumn_Leaves_Photoscan_1ef9 | leaf_litter_pile | litter | street,yard,park | b=6000 soft=1 tint=dryleaf leaf=^none$ t=2048
+dry_branches_medium_01 | branch_dry | litter | yard,park,street | split=objs b=1500 soft=1
+bark_debris_01 | bark_debris | litter | yard,park | split=objs b=2500 soft=1
+periwinkle_plant | periwinkle_pink | flower | yard,park,temple,street | split=objs b=1500
+Ivy_particle_preset_f613 | creeper_ivy | vine | wall | creeper=640:1.5:1.9:3 keep="^Ivy leaf" wall=1 b=6500 normals=wall leafscale=6 noao=1 tint=.05,.095,.03
+Ivy_particle_preset_f613 | creeper_oval | vine | wall | creeper=720:1.8:2.2:3 keep="^Ivy leaf" wall=1 b=6500 normals=wall leafscale=6.5 leaftex=ovate noao=1 tint=.065,.125,.028
+Ivy_particle_preset_f613 | creeper_heart | vine | wall | creeper=560:1.6:2.0:3 keep="^Ivy leaf" wall=1 b=6500 normals=wall leafscale=7.5 leaftex=heart noao=1 tint=.07,.13,.03
+Climbing_Vine_Leaf_05_0d8d | vine_a | vine | wall,yard | b=5000 leaf=leaf
+Climbing_Vine_Leaf_09_b099 | vine_b | vine | wall,yard | b=5000 leaf=leaf
+Climbing_Vine_Leaf_12_a060 | vine_c | vine | wall,yard | b=5000 leaf=leaf
+Climbing_Vine_Leaf_15_458e | vine_d | vine | wall,yard | b=5000 leaf=leaf
+Hanging_Plant_a856 | ivy_hanging_pot | pot | yard,wall,shop | b=18000 leaf=Plant02
+
+@Plants and grass | b=3000
+A_pot_of_basil_9bf0 | tulsi_box | pot | yard,home,shop | b=24000 leaf=Tex_Color card=1x2
+anthurium_botany_01 | anthurium | plant | yard,park | split=objs b=5000
+Broken_Flower_Pot_10e6 | pot_broken | pot | yard,street | b=8000 soft=1
+calathea_orbifolia_01 | calathea | plant | yard,park | split=objs b=5500
+celandine_01 | plant_round_leaf | plant | yard,park | keep="^celandine_01_[a-e]_LOD" split=objs
+Discarded_Flower_Pot_b1e7 | planter_stone_long | pot | yard,temple | b=12000 soft=1
+Empty_Flower_pot_7768 | pot_terracotta_old | pot | yard | b=8000 soft=1
+Facade_Vine_bc15 | planter_money_plant | pot | yard,wall,shop | b=26000 leaf=Giboia card=2x2
+Flower_Bird_Of_ParadiseBird_0077 | strelitzia_white | pot | yard,park,home | b=26000 leaf=_Leaf
+Flower_d5b7 | flower_box_pink | pot | yard,park | b=40000
+flower_empodium | flower_yellow_small | flower | yard,park | split=objs
+flower_gazania | flower_gazania | flower | yard,park | split=objs b=3600
+flower_heliophila | flower_blue_wild | flower | yard,park | split=objs b=5000 bad="flower too fine, falls apart with few triangles" off=1
+Flower_Pot_be1a | pot_stone_round | pot | yard,temple | b=8000 soft=1
+Flower_pots_collection_1392 | planter_square | pot | yard,street,shop | split=objs t=1024
+Flower_Sunflower_Medium_d446 | sunflower | flower | yard,park
+Flower_tendrill_051f | flower_purple_tall | flower | yard,park | b=9000 skip_mat="Hairs|Heart" leaf=Petal
+flower_ursinia | flower_ursinia | flower | yard,park | split=objs
+Flower_vase_fe6e | pot_carved_red | pot | yard,home,temple | b=9000 soft=1
+Garden_Flower_Pot_5ab3 | pot_stone_square | pot | yard,temple,park | b=9000 soft=1
+Hedge_Grass_Wall_9a5d | hedge_long | hedge | park,yard | b=60000 bad="plain coloured hollow grass blades" off=1
+IB_Hedge_Grass_Block_4647 | hedge_block | hedge | park,yard | b=60000 bad="plain coloured hollow grass blades" off=1
+IB_Hedge_Grass_Slab_257a | hedge_slab | hedge | park,yard | b=60000 bad="plain coloured hollow grass blades" off=1
+Indoor_Aloe_Vera_Plant_f726 | aloe_pot | pot | yard,home,shop | b=11000 leaf=^none$
+Indoor_Plant_Kit_022_0ebc | monstera_pot | pot | home,yard,shop | b=22000
+Indoor_plant_5133 | heart_leaf_pot | pot | yard,home,shop | b=28000 leaf=planter_leaf
+Large_Flower_Pot_with_plant_690d | umbrella_plant_pot | pot | yard,park,shop | b=26000 leaf=tropical_leaves
+Marguerite_flowers_9c41 | daisies | flower | yard,park | b=6000 leaf=.
+Modular_ficus_plant_a5b8 | ficus_pot | pot | home,yard,shop | b=20000 leaf=Material.001
+moss_01 | moss | plant | wall | off=1 bad="only single strands of 1 cm"
+pachira_aquatica_01 | pachira | bush | yard,park | split="re:_([abcd])$" b=12000
+Pampass_Flower_pot_7820 | grass_pot | pot | home,shop,yard | b=22000 leaf="leave_1|wheat"
+Phlox_subulata_fd4c | flower_carpet_pink | flower | yard,park | b=14000 leaf="flower|leaf" card=1x1 bump=.2
+Plant_pot_3190 | leafy_pot | pot | home,yard,shop | b=22000 leaf=plant
+Plant_Pot_Small_3be6 | succulent_bowl | pot | home,yard,shop | b=18000 leaf=Plant_green
+planter_box_01 | planter_wood_a | pot | yard,street,shop | b=13500 leaf=^none$
+planter_box_02 | planter_wood_b | pot | yard,street,shop | b=13500 leaf=^none$
+planter_box_03 | planter_wood_c | pot | yard,street,shop | b=13500 leaf=^none$
+planter_pot_clay | pot_clay | pot | yard,street,shop,temple | leaf=^none$ b=4000
+Plants_Bird_Of_ParadiseBird_Vase_ca0d | strelitzia_pot_a | pot | yard,home,shop | b=24000 leaf="Material___"
+potted_plant_01 | geranium_pot | pot | yard,home,shop | b=22000
+potted_plant_02 | arrowhead_pot | pot | yard,home,shop | b=22000
+potted_plant_04 | haworthia_pot | pot | home,shop,yard | b=9000 leaf=^none$
+Potted_Strelitzia_a307 | strelitzia_pot_b | pot | yard,home,shop | b=22000 leaf=^leaves
+Pottery_Big_Belly_Bucket_Rounded_Pyramid_2588 | matka_pile | pot | shop,yard,temple,street | b=30000 soft=1 leaf=^none$
+Red_rose_flower_f357 | rose_red | flower | yard,shop,temple | b=7000 leaf="Material_Mat|Material_2|Material_3|Material_5"
+root_cluster_01 | roots_ground_a | trunk | park,yard | b=30000 soft=1
+root_cluster_02 | roots_ground_b | trunk | park,yard | split=objs b=20000 soft=1
+shrub_01 | shrub_a | plant | street,yard,park | split=objs b=6500
+shrub_02 | shrub_b | bush | street,yard,park | split=objs b=6500
+shrub_03 | shrub_c | plant | street,yard,park | split=objs b=6500
+shrub_04 | shrub_d | plant | street,yard,park | split=objs b=6500
+single_root | root_single | trunk | park,yard | b=15500 soft=1
+Tropical_plants_set_01_5_a8da | dracaena_pot | pot | yard,home,shop | b=20000
+Weed_plant_5aa6 | weed_broad_dup | plant | street | off=1 bad="same model as weed_plant_02"
+wild_rooibos_bush | bush_dry | bush | street,yard,park | split=objs b=6000
+Wild_White_Flower_Patch_9df7 | flower_white_tall | flower | street,yard,park | b=7500 leaf=.
+
+@Trees | b=20000
+Ahorn_tree_4a6c | mango_tree_a | tree_big | yard,street,park | b=120000 leaftex=mango foot=1 grow=2.3 tpl=4 twig=10 card=1x2 s=1.3 z0=3.0
+Ahorn_tree_6b36 | mango_tree_b | tree_big | yard,street,park | b=120000 leaftex=mango foot=1 grow=2.3 tpl=4 twig=10 card=1x2 s=1.3 z0=3.3 trim="-3.2,-1.6,-1,-.6,2,1.25"
+Ahorn_tree_midsize_185b | mango_tree_c | tree_big | yard,street,park | b=95000 leaftex=mango foot=1 grow=2.3 tpl=4 twig=10 card=1x2 s=1.2 z0=.96
+Ancient_Tree_ff0f | trunk_old_big | trunk | park,temple | b=50000 soft=1 t=4096 z0=.125
+Apple_Tree_8e4e | mango_tree_fruits | tree_big | yard | b=140000 foot=1 leaf="apple.leaf|^Apple$" solid=^Apple$ solidt=20 solidtint=mangofruit tint=mango card=1x2 z0=.25
+Areca_palm_941e | areca_pot | pot | yard,home,shop | b=26000 bark=bake
+Artificial_Banana_Tree_150_cm_deb6 | banana_plant_a | palm | yard,street | b=26000 s=2.1 skip_mat="kvetinac|sadra" leaf="20067$|20067_1$" bark=bake
+Artificial_Banana_Tree_160_cm_8224 | banana_plant_b | palm | yard,street | b=26000 s=2.1 skip_mat="kvetinac|sadra" leaf="200259_1|20259_2" bark=bake
+Artificial_palm_Areca_170_cm_7013 | areca_palm_a | palm | yard,park,street | b=36000 s=2 skip_mat="kvetinac|sadra" leaf="_1$|_L$|_2$|STRED$|KORA" bark=bake card=1x3 tint=palm
+Artificial_palm_Areca_225_cm_77b2 | areca_palm_b | palm | yard,park,street | b=45000 s=2 skip_mat="kvetinac|sadra" leaf="_1$|_2$|KORA" bark=bake card=1x3 tint=palm
+Artificial_tree_Ficus_110_cm_c214 | ficus_variegated_pot | pot | home,shop,yard | b=26000 leaf="_V1$|_V3$" bark=bake
+Bamboo_Trees_2075 | bamboo_clump | bamboo | yard,park | b=65000 foot=1
+Banyan_Tree_3f7e | banyan_trunk_a | trunk | temple,park | b=50000 soft=1 h=3 t=4096 z0=0.067
+Banyan_Tree_Trunk_with_Roots_d155 | banyan_trunk_b | trunk | temple,park | b=50000 soft=1 h=3 t=4096 z0=0.155
+Bent_Coconut_Palm_Tree_4a6c | coconut_palm_bent | palm | yard,street,harbour | foot=1 bark=join tint=palm gain=1.15
+Big_tree_937d | tree_tall_a | tree_big | street,yard,park | b=120000 foot=1 tint=mango card=1x1
+Bush_d4f4 | bush_feather | bush | yard,park | b=30000 tint=raintree
+dead_tree_trunk | log_dead_a | trunk | park,yard | b=25000 soft=1
+dead_tree_trunk_02 | log_dead_b | trunk | park,yard,harbour | b=22000 soft=1
+Fallen_3D_Scanned_tree_5_5m_long_6c0b | log_fallen | trunk | park,yard | soft=1 z0=0.12
+Fallen_Tree_Branch_Scan_db3b | branch_fallen | trunk | park,yard | b=30000 soft=1 z0=0.2
+Ficus_Concinna_Bonsai_Pruned010_2c60 | topiary_ball | tree_small | park,yard | b=60000 foot=1 tint=darkleaf card=1x1
+Forest_Tree_1734 | rain_tree_a | tree_big | street,park,yard | b=130000 foot=1 leaftex=pinnate leafscale=2 tint=raintree
+Fruit_Tree_Amygdalus_Persica_Peach_6233 | fruit_tree_small | tree_small | yard | b=75000 foot=1 tint=mango card=1x2
+Gaint_Roots_Tree_a4ef | trunk_giant_roots | trunk | park,temple | b=45000 soft=1 t=4096 z0=0.072
+island_tree_01 | cashew_tree_a | tree_small | yard,park,street | b=110000 keep=^island_tree_01_LOD foot=1 tint=mango card=1x2 z0=0.11
+island_tree_02 | cashew_tree_b | tree_small | yard,park,street | b=100000 keep=^island_tree_02_LOD foot=1 tint=mango card=1x2 z0=0.08
+island_tree_03 | cashew_tree_c | tree_small | yard,park,street | b=110000 keep=^island_tree_03_LOD foot=1 tint=mango card=1x2 z0=0.09
+jacaranda_tree | gulmohar_tree | tree_big | street,park,yard | b=150000 keep=^jacaranda_tree_LOD foot=1 tint=raintree card=1x2 z0=.25
+Large_Tree_Trunk_with_Buttress_Roots_6d97 | trunk_buttress | trunk | park,temple | b=45000 soft=1 h=3 t=4096
+Model_Plant_set_251b | pot_plant_grey | pot | home,shop | split=xy:0.3 b=20000 bark=bake
+Multi_Stemmed_Tree_6b6f | trunk_three_stems | trunk | park,yard | b=34000 soft=1 t=4096 z0=0.084
+Oleander_tree_6f3e | oleander | tree_small | yard,street,park | b=70000 foot=1 z0=.2
+Palm_Lily_Cordyline_Petiolaris_Tall2_8694 | cordyline_palm | palm | yard,park | b=30000 foot=1 tint=palm
+Palm_Tree_Medium_Dense_f9c6 | palm_tall | palm | street,yard,park | foot=1 bark=join tint=palm z0=.06
+Palm_Tree_Trunk_0268 | palm_trunk_cut | trunk | yard,park | b=30000 soft=1 z0=0.136
+Palm_tree_1ebb | palm_stump | trunk | yard,park | b=30000 soft=1 z0=0.2
+Plant_7185 | banana_pot | pot | yard,home,shop | b=22000 leaf="Material_2_Mat" bark=bake
+Rotted_Tree_Stump_with_Moss_dee1 | stump_rotten | trunk | park,yard | b=30000 soft=1
+Scan_Old_Tree_6fa2 | trunk_old_small | trunk | park,yard | b=25000 soft=1 z0=0.051
+searsia_burchellii | bush_tree | bush | yard,park,street | split=objs b=45000 card=1x1
+searsia_lucida | bush_leafy | bush | yard,park,street | split=objs b=16000 card=1x1
+Simple_Bamboo_Plant_845e | bamboo_pot | pot | yard,shop,home | b=26000 leaf=leaf drop=^stone bark=bake
+Tree_feb8 | trunk_moss_big | trunk | park,temple | b=45000 soft=1
+Tree_for_forest_7935 | tree_round | tree_big | street,yard,park | b=120000 foot=1 tint=mango card=1x1
+tree_small_02 | neem_tree | tree_big | street,yard,park,temple | b=130000 keep=^tree_small_02_LOD foot=1 tint=raintree card=1x2
+tree_stump_01 | stump_a | trunk | park,yard | b=30000 soft=1 z0=0.03
+tree_stump_02 | stump_b | trunk | park,yard | b=30000 soft=1 z0=0.04
+Tree_Trunk_Log_f1ad | log_moss | trunk | park,yard | soft=1 z0=0.25
+Tree_with_Vines_86b7 | trunk_vines | trunk | park,yard | b=60000 soft=1 leaf=^none$
+
+@Vehicles | b=70000
+Bicycle_281e | bicycle_blue | vehicle | street,yard| chain=^Circle$ b=120000
+Black_Jeep_aab8 | jeep_black | vehicle | street,yard | rz=90 bevel=.0025 b=120000
+Blue_Bicycle_ef77 | bicycle_cruiser | vehicle | street,yard | rz=90 b=110000
+Customized_Vespa_9700 | scooter_green | vehicle | street,yard | rz=90 cut=".32,-.21,.75,.36,-.08,.83;.34,-.03,.79,.375,.03,.86" b=130000
+Excavator_caterpillar_323d_6d01 | excavator | vehicle | street,workshop | rz=90 blank="labels|Untitled|unn-|s-l16010|attention" b=110000
+Michelin_Truck_Tire_367b | tyre_truck | tyre | workshop,street | b=16000 soft=1 bad="MICHELIN lettering"
+Neoplan_Skyliner_bus_a30c | coach_bus | vehicle | street,station | rz=-90 b=90000
+Piaggio_VESPA_125_GTR_1974_scooter_0281 | scooter_pale | vehicle | street,yard | rz=90 drop="^vespa_logo|^piagio_logo" b=120000
+Pink_city_bicycle_4c1a | bicycle_basket | vehicle | street,yard | rz=90 b=110000
+Scan_Rail_02_79f3 | rail_scan | track | station | b=40000 soft=1
+Scan_Railway_Transformer_02_e78b | rail_box_round | box_electric | station | b=25000 soft=1
+Scan_Railway_turnstile_c162 | rail_switch_lever | track | station | b=40000 soft=1
+Scan_Train_Warning_Lights_e687 | rail_signal_small | sign | station | b=40000 soft=1
+Scooter_79f3 | scooter_blue | vehicle | street,yard | rz=90 b=90000
+Scooter_c3c7 | scooter_lightblue | vehicle | street,yard | rz=-90 b=100000
+Train_Station_Steps_715e | platform_edge | track | station
+Train_Tracks_aacc | rail_track | track | station | b=60000
+Vintage_Bicycle_3278 | bicycle_red | vehicle | street,yard | rz=90 blank="Reifen_3" b=120000 swap="Streifen_wei>Reifen_schwarz"
+Wheel_loader_2dd3 | wheel_loader | vehicle | street,workshop | rz=-90 blank="(?i)untitled" b=100000
+Wooden_Canoe_a6a3 | canoe_wood | boat | harbour | b=8000
+
+@Building parts | b=15000
+1_8kw_Solar_Panels_Array_6a8c | solar_pole | solar | roof,yard | glass=0
+3_6kw_Roof_Solar_Panels_Array_a350 | solar_roof | solar | roof | glass=0
+Awning_e508 | awning_metal | awning | wall,shop | wall=1 rz=180
+Barb_Wire_Metal_Fence_f15f | barbwire_fence | fence | harbour,station,street | b=30000
+Blue_Metal_Door_7203 | metal_door_blue | door | wall,shop | wall=1
+Cast_Iron_Fence_4aba | iron_fence_a | fence | yard,park | drop=Arr b=26000
+Cast_Iron_Fencing_New_Fleur_3781 | iron_fence_b | fence | yard,park | b=30000 split=objs max=1
+Ceramic_Roof_ef21 | roof_tiles_flat | roof_tile | roof | b=8000
+Debris_of_bricks_and_a_wall_e884 | wall_rubble | rubble | street,yard | b=36000 soft=1
+Door_Metal_Old_Stone_eb6d | door_iron_stone | door | wall | wall=1
+exterior_aircon_unit | aircon_outdoor | aircon | wall,roof | wall=1 split=objs
+Fence_6d26 | wall_with_grill | fence | yard,street | keep=Main b=26000
+Fence_Gates_cc60 | compound_gate | gate | yard,street | b=35000
+gate_latch_01 | gate_latch | latch | wall,yard
+IBC_container_1f24 | ibc_tank | tank | harbour,workshop | b=24000 glass=0
+Iron_grid_a719 | wire_mesh | fence | workshop,harbour,street | rz=90 b=24000
+ladder_sectioned_01 | ladder_alu | ladder | workshop,wall | b=30000
+large_iron_gate | iron_gate_large | gate | yard,temple,park | b=40000
+Metal_door_852f | metal_door_grey | door | wall | wall=1
+Metal_door_8d18 | metal_door_glass | door | wall,shop | wall=1
+Metal_door_d9c9 | metal_door_dark | door | wall | wall=1
+Metal_drain_15cm_x_15cm_0728 | floor_drain | drain | yard,street | b=5000
+modular_airduct_circular_01 | duct_round | duct | roof,wall,workshop | split=objs
+modular_airduct_rectangular_01 | duct_square | duct | roof,wall,workshop | split=objs
+modular_chainlink_fence | chainlink_fence | fence | street,workshop,harbour | split=objs
+modular_factory_facade | facade_a | window | wall | split=objs wall=1 keep="^window_centered_(small|medium|large)_|^window_tall_(small|large)_01$|^door_centered_|^door_garage_centered"
+modular_fire_escape | steel_stairs | stairs | wall | split=objs
+modular_industrial_pipes_01 | pipe_big | pipe | harbour,workshop,wall | split=objs
+modular_metal_gutter | gutter | gutter | roof,wall | split=objs
+modular_pipes | wall_pipe | pipe | wall,yard | split=objs
+modular_pipes_plastic_01 | pvc_pipe | pipe | wall,yard,workshop | split=objs drop=curve
+modular_urban_apartments_facade | facade_b | window | wall | split=objs wall=1 keep="^window_centered_|^door_centered_"
+Old_Air_Conditioner_55f8 | aircon_rusty | aircon | wall,street | b=12000
+Old_Brick_Wall_ffea | brick_wall_long | wall | street,yard
+Old_Window_02_78ba | window_scan_a | window | wall | wall=1 b=30000
+Old_Window_8669 | window_white_old | window | wall | wall=1 b=16000
+Old_Wood_White_Door_Metal_e64a | door_white_old | door | wall | wall=1
+Outdoor_Split_Air_Conditioner_e933 | aircon_split | aircon | wall,roof | rx=90 wall=1
+Overgrown_Brick_Wall_4f53 | brick_wall_overgrown | wall | street,yard | b=50000 soft=1 t=4096
+Plaster_ancient_trim_ornament_6dcc | plaster_trim | trim | wall,temple | wall=1 b=9000 rx=90
+rollershutter_door | shutter_door | shutter | shop,wall | drop=graffiti wall=1
+rollershutter_window_01 | shutter_window_a | shutter | shop,wall | drop=graffiti wall=1
+rollershutter_window_02 | shutter_window_b | shutter | shop,wall | drop=graffiti wall=1
+rollershutter_window_03 | shutter_window_c | shutter | shop,wall | drop=graffiti wall=1
+Rooftop_Tile_115a | roof_tile_brown | roof_tile | roof | b=6000
+Rooftop_Tiles_3805 | roof_tile_grey | roof_tile | roof | b=9000
+Scan_Brick_Moss_Road_5034 | brick_ruin_low | rubble | street,yard | b=45000 soft=1
+Scan_Brick_Moss_Wall_6f72 | brick_wall_moss | wall | yard,street | b=50000 soft=1
+Scan_Door_Brick_Wall_Building_2ec7 | hut_ruin_a | ruin | street,yard | b=80000 soft=1 t=4096
+Scan_Door_Brick_Wall_Building_5_c23f | hut_ruin_b | ruin | street,yard | b=80000 soft=1 t=4096
+Scan_Door_Brick_Wall_Building_7_5571 | hut_tile_roof | ruin | street,yard | b=80000 soft=1 t=4096
+Scan_Old_Building_Street_d8c0 | old_building_front | facade | street | b=80000 soft=1 t=4096
+Scan_Old_Windows_03_bce0 | window_scan_b | window | wall | wall=1 b=40000 soft=1
+Scan_Old_Windows_04_9bbc | window_scan_c | window | wall | wall=1 b=25000 soft=1
+Scan_Street_wall_b2d1 | street_wall_old | wall | street | b=50000 soft=1 t=4096
+Shutter_ebf2 | shutter_red | shutter | shop,wall | wall=1
+Simple_wooden_room_bathroom_door_7a32 | door_wood_plain | door | wall | wall=1
+Sliding_multi_pane_window_528a | window_sliding_grid | window | wall | wall=1
+Steel_gate_for_outdoor_areas_5640 | steel_gate_door | gate | wall,yard | wall=1 b=16000
+Stone_and_brick_Old_scanned_Wall_4fd3 | stone_brick_wall | wall | street,yard | b=45000 soft=1
+Stone_Wall_c173 | stone_wall | wall | street,yard | b=40000 soft=1
+Street_Stairs_b3f5 | stone_steps | stairs | street,yard,temple | b=20000 soft=1
+Ventilation_Blocks_Wall_Round_Design_7c3d | jali_round | jali | wall,roof | b=20000
+Ventilation_Blocks_Wall_Star_Design_62cf | jali_star | jali | wall,roof | b=30000
+WaterTank_eea2 | water_tank_big | tank | roof,yard
+Window_3133 | window_dark_frame | window | wall | wall=1
+Window_AL_Double_Tall_3fe1 | window_alu_door | window | wall | wall=1 rz=-90
+Wood_Old_Door_Metal_Retro_1d0d | door_wood_old | door | wall | wall=1
+Wooden_Door_3978 | door_glass_grid | door | wall | wall=1
+Wooden_Door_68fd | door_panel_light | door | wall | wall=1
+Wooden_Door_e250 | door_panel_dark | door | wall | wall=1
+wooden_ladder | ladder_wood_a | ladder | workshop,yard
+wooden_ladder_02 | ladder_wood_b | ladder | workshop,yard
+Wooden_Window_659d | window_wood_shutters | window | wall | rx=90 wall=1
+
+@Street things | b=15000
+Automatic_Streets_Bollard_389e | bollard_steel | bollard | street
+Billboard_93c2 | ad_box | sign | street,station
+Black_Garbage_Bag_4d56 | trash_bag_a | trash | street | b=9000 soft=1
+Blue_Electric_Motor_dc5a | electric_motor | tool | workshop | b=16000
+Brick_97e6 | brick_old | brick | street,yard | b=4000 soft=1
+Bricks_859f | bricks_stack | brick | street,yard | b=16000 soft=1
+Bus_Shelter_7f8a | bus_shelter | shelter | street | split=xy:3 b=26000
+cement_bag | cement_bag | sack | street,yard
+compost_bag_02 | compost_bag_open | sack | yard | b=8000
+compost_bags | compost_bag | sack | yard,shop | split=objs b=5000
+Concrete_openwork_plate_road_42fd | paver_grid | paving | yard,street | b=30000 keep="(?i)krat"
+Concrete_Path_Scan_2254 | path_concrete_old | paving | yard,park | b=60000 soft=1 t=4096
+concrete_road_barrier | road_barrier_a | barrier | street | b=12000 soft=1
+concrete_road_barrier_02 | road_barrier_b | barrier | street | b=12000 soft=1
+covered_car | car_covered | vehicle | street,yard | b=13000 rz=90
+Double_dumpster_bin_d7c2 | dumpster_green | trash | street | b=14000
+Drain_Photoscanned_6f01 | drain_shaft | drain | street,yard | b=25000 soft=1 bad="scan of a hole seen from below ground"
+Electric_Box_02_cba4 | electric_box_grey | box_electric | street | b=16000 soft=1
+Electrical_control_panel_014e | electric_panel_big | box_electric | street,workshop,station | rx=90
+fire_hydrant | fire_hydrant | hydrant | street | off=1 bad="US fire hydrant"
+flood_lights | flood_light | lamp | street,workshop,harbour | split=clu:0.01 drop="standing_double|plug|cable" b=9000
+flood_lights | flood_stand | lamp | street,workshop,harbour | keep=standing_double drop="plug|cable" split="re:(standing_double_[abc])" b=9000 tex=flood_light
+Floor_stone_5291 | floor_stone | paving | yard,temple | b=16000 soft=1
+French_Urban_Traffic_Light_Rigged_10b3 | traffic_light | sign | street | b=24000
+Gravel_path_dcad | path_gravel_a | paving | yard,park | b=40000 soft=1
+Gravel_Pathway_01_cafa | path_gravel_b | paving | yard,park | b=20000 soft=1
+Gravel_road_in_village_d3a5 | gravel_patch | paving | yard,street | b=20000 soft=1
+Ladder_98eb | ladder_white | ladder | workshop,yard | b=12000
+lateral_sea_marker | sea_marker | buoy | harbour | b=18500
+LED_Work_Light_55bb | work_light | lamp | workshop,street | b=22000
+life_jacket | life_jacket | clothes | harbour
+lifebuoy | lifebuoy | harbour_item | harbour | wall=1
+Manhole_Cover_04_6fba | manhole_a | drain | street | b=8000
+metal_trash_can | trash_can_metal | trash | street,yard | split=clu:0.02
+Metallic_Waiting_Bench_6114 | bench_metal_mesh | bench | station,street | b=110000 bad="fine wire mesh falls apart when it is made light"
+modular_electric_cables | wall_cable | cable | wall,street | split=objs
+modular_electricity_poles | power_pole | pole | street | keep=^preset_ split="re:^(preset_\d+)" b=26000
+modular_street_seating | street_seat | bench | street,park | split=clu:0.05
+modular_wooden_pier | wood_pier | pier | harbour | split=objs b=24000
+No_parking_road_sign_4ec5 | sign_no_parking | sign | street | b=9000 rz=180
+ocean_buoy | buoy_red | buoy | harbour
+Old_Blue_Box_cca7 | box_blue_metal | crate | street,workshop | b=6000 soft=1
+old_tyre | tyre_old | tyre | workshop,street
+Only_straight_road_sign_f164 | sign_straight | sign | street | b=9000 rz=180
+Park_Bench_0e35 | bench_iron_wood_a | bench | park,street | b=15500
+Parking_Bollard_7c30 | bollard_yellow | bollard | street | b=8500
+Parking_Bollard_a515 | barrier_hoop | bollard | street
+Pile_of_Junk_rubbish_debris_Photoscan_029d | junk_pile | trash | street,yard | b=45000 soft=1 t=4096
+power_box_01 | power_box_open | box_electric | wall,workshop,street | wall=1 b=21000
+Public_outdoor_electic_cabinet_1b65 | electric_cabinet_scan | box_electric | street | b=35000 soft=1 bad="covered with graffiti and foreign posters"
+Realstic_Debris_Bucket_1e77 | bucket_debris | trash | street,workshop | b=20000 soft=1 smudge=".22,.29,.395,.49;0,.5,.186,.74;.217,.5,.396,.74;.016,.75,.208,.99"
+Roundabout_road_sign_6076 | sign_roundabout | sign | street | b=9000 rz=180 mirror=1
+rusted_wheel_rim_01 | wheel_rim_a | tyre | workshop,street | b=9000
+rusted_wheel_rim_02 | wheel_rim_b | tyre | workshop,street | b=9000
+Scan_abandoned_corners_of_the_street_8147 | street_corner_junk | trash | street | b=50000 soft=1 t=4096
+Scan_Manhole_Cover_Road_9378 | road_manhole_patch | paving | street | b=30000 soft=1 t=4096
+Scan_Road_Street_6d35 | road_strip_a | paving | street | b=20500 soft=1 t=4096
+Scan_Stone_sand_pile_4f5e | sand_pile | rubble | street,yard | b=30500 soft=1 t=4096
+Scan_Street_floor_broken_5f40 | kerb_broken | paving | street | soft=1
+Scan_Street_green_electrical_box_1723 | electric_box_green_scan | box_electric | street | b=40000 soft=1 srcpaint="diffuse@.094,.222,.168,.296;.347,.228,.421,.304;.674,.674,.753,.751;.802,.682,.861,.758;.703,.812,.744,.889"
+Scan_Street_old_floor_577c | street_floor_old | paving | street | b=45000 soft=1 t=4096
+Scan_Street_road_1a49 | road_strip_b | paving | street | b=45000 soft=1 t=4096
+Scan_street_road_35c3 | road_patch_a | paving | street | b=30000 soft=1 t=4096
+Scan_Street_Road_Block_35d9 | pavement_block | paving | street | b=40000 soft=1 t=4096
+Scan_Street_road_broken_b495 | road_broken | paving | street | b=60000 soft=1 t=4096
+Scanned_Broken_Brick_Fragment_4fc7 | brick_piece | brick | street,yard | b=4000 soft=1
+security_camera_01 | camera_a | camera | wall,street,shop | b=13500 wall=1
+security_camera_02 | camera_b | camera | wall,street,shop | b=12500 wall=1
+security_light | lamp_yard | lamp | wall,yard | b=5000
+standing_chalkboard_01 | chalkboard | sign | shop,street
+Stone_Paving_Walkway_e05b | path_stone | paving | park,yard,temple | b=20000 soft=1
+Stop_road_sign_1ed8 | sign_stop | sign | street | b=5000
+Street_bench_2b24 | bench_concrete_wood_a | bench | street,park,station | b=8000
+Street_bench_3f7d | bench_concrete_wood_b | bench | street,park,station | b=9000
+street_lamp_01 | lamp_post_old | lamp | park,street,temple | b=30500
+street_lamp_02 | lamp_wall_old | lamp | wall,temple | wall=1 b=20500
+Street_Light_03_e106 | street_light_curved | lamp | street | b=16000 h=7 rz=180
+Street_Light_92dd | lamp_post_modern | lamp | park,street | b=12000
+Street_Light_Pack_e60d | street_light | lamp | street | split=objs h=8
+Street_Park_Lamp_fe41 | lamp_post_hook | lamp | park,street
+Street_shaft_97d6 | manhole_old_patch | drain | street | b=19500 soft=1
+Street_Sign_Photoscanned_2593 | sign_keep_side | sign | street | b=16000 soft=1 mirror=1
+Street_Traffic_Cone_f395 | traffic_drum | cone | street | b=9000 soft=1
+Thin_Transformer_Box_f890 | electric_box_thin | box_electric | street,wall | split=objs
+Traffic_Cone_Photoscanned_1acf | cone_a | cone | street | b=8000 soft=1
+Traffic_Cone_Photoscanned_6a3d | cone_b | cone | street | b=8000 soft=1
+Traffic_Cones_4933 | cone_post | cone | street
+trashbag | trash_bag_b | trash | street
+Two_direction_road_sign_d95f | sign_two_ways | sign | street | b=9000 rz=180
+utility_box_01 | utility_box_blue | box_electric | street
+utility_box_02 | utility_box_green | box_electric | street
+Vintage_Victorian_Street_Bench_5b75 | bench_iron_wood_b | bench | park,station | b=24000 rz=-90
+Waiting_Bench_Chair_0ba3 | bench_seats_station | bench | station | b=24000
+water_manhole_cover | manhole_b | drain | street
+WetFloorSign_01 | wet_floor_sign | sign | shop,station
+Wood_Park_Bench_b060 | bench_wood_blue | bench | park,street | b=24000 soft=1 bad="covered with foreign graffiti"
+Wooden_Barricade_04b9 | wood_planks_a | barrier | street,yard | rx=90
+Wooden_Scaffolding_Platform_0d03 | scaffold_wood | scaffold | street,yard | b=28000
+
+@Boxes, barrels and tools | b=8000
+Barrel_01 | barrel_red | barrel | workshop,harbour,street
+Barrel_02 | barrel_blue_plastic | barrel | yard,roof,street
+barrel_03 | barrel_blue_steel | barrel | workshop,harbour,street
+bench_vice_01 | bench_vice | tool | workshop
+can_rusted | can_rusted | trash | street,yard
+cardboard_box_01 | carton_a | carton | shop,street | b=6000
+crowbar_01 | crowbar | tool | workshop
+drill_press_01 | drill_press | tool | workshop | b=20000
+dustpan | dustpan | tool | shop,yard
+garden_hose_wall_mounted_01 | garden_hose | tool | wall,yard | wall=1 b=12000
+hand_truck | hand_truck | cart | shop,harbour,station | b=13500
+industrial_pastic_container | tub_blue | crate | shop,harbour
+industrial_storage_cart | storage_cart | cart | workshop | b=20000
+metal_jerrycan | jerrycan_red | can | workshop,street
+metal_jerrycan_green | jerrycan_green | can | workshop | b=10000
+metal_tool_chest | tool_chest_red | tool | workshop | b=14000
+metal_toolbox | toolbox_green | tool | workshop | b=14500
+oil_tin | oil_tin | can | workshop,trash
+picke_dirty_01 | pickaxe | tool | workshop,yard
+plastic_broom | broom_plastic | tool | shop,yard
+plastic_container | storage_box_plastic | crate | shop,yard
+plastic_crate_01 | crate_maroon | crate | shop,street
+plastic_crate_02 | crate_yellow | crate | shop,street
+plastic_crate_03 | crate_red | crate | shop,street | b=9000
+plastic_jerrycan | jerrycan_plastic | can | workshop,street
+portable_generator | generator | tool | shop,workshop,street | b=27000
+portable_welding_cart | welding_cart | tool | workshop | b=30000
+rubber_boots | rubber_boots | clothes | yard,workshop | lod=1 split=clu:0.2 b=8000
+rusted_spade_01 | spade | tool | yard,workshop | b=12000
+sledgehammer_01 | sledgehammer | tool | workshop
+small_oil_can_01 | oil_can_spout | tool | workshop
+spray_paint_bottles | spray_can_a | shop_item | shop,workshop | split=objs
+spray_paint_bottles_02 | spray_can_b | trash | street,workshop | split=objs
+tire_pump | tyre_pump | tool | workshop,street
+tool_cart | tool_cart_green | cart | workshop | b=20000
+trowel_01 | trowel | tool | workshop,yard
+watering_can_metal_01 | watering_can | tool | yard,park
+wooden_broom | broom_wood | tool | yard,street | b=14500
+wooden_bucket_01 | wooden_bucket | bucket | yard,temple
+wooden_bucket_02 | wooden_tub | bucket | yard,shop
+wooden_crate_01 | wooden_chest_a | crate | shop,yard
+wooden_crate_02 | wooden_chest_b | crate | shop,yard
+
+@Shop and stall things | b=8000
+50kg_burlap_sacks_of_grain_4636 | sacks_grain_50kg | sack | shop,street,harbour | b=14000 soft=1
+acg_3DBread001 | bread_seeds | food | shop
+acg_3DBread002 | bread_pretzel | food | shop
+acg_3DBread005 | bagel | food | shop
+acg_3DBread007 | bread_roll_a | food | shop
+acg_3DBread008 | bread_roll_b | food | shop
+acg_3DBread010 | bread_grain | food | shop
+acg_3DBread011 | baguette | food | shop
+acg_3DBread013 | bread_poppy | food | shop
+acg_3DCake001 | muffin | food | shop
+acg_3DCookie001 | cookie | food | shop
+acg_3DCucumber001 | cucumber | fruit | shop,street
+acg_3DMango001 | mango_ripe | fruit | shop,street
+acg_3DMelon001 | watermelon | fruit | shop,street
+acg_3DPastry001 | croissant_b | food | shop
+acg_3DPastry002 | pastry_twist | food | shop
+acg_3DPastry003 | pastry_swirl | food | shop
+all_purpose_cleaner | bottle_cleaner_pink | shop_item | shop
+Antique_Kitchen_Scale_26d8 | scale_dial | shop_item | shop | b=9000 glass=0
+Backdrop_Cloth_08_2b8e | cloth_draped | cloth | shop,home | b=16000 soft=1
+Bag_Scan_2a1e | bag_takeaway | trash | shop,street | b=9000 soft=1
+Bamboo_basket_f792 | basket_bamboo_square | basket | shop,street
+bananas | bananas | fruit | shop,street | split=objs b=9000
+Bananas_cc08 | bananas_dup | fruit | shop | off=1 bad="same model as bananas"
+BarberShopChair_01 | barber_chair | chair | shop
+Basket_for_clothes_6911 | basket_plastic_blue | basket | shop,home | b=16000
+Big_burlap_sack_a215 | sack_big | sack | shop,street,harbour | b=12000 soft=1
+bleach_bottle | bottle_bleach | shop_item | shop
+Books_Pack_6a18 | books_row | shop_item | shop,home| smudge="0,0,.97,1"
+Box_of_pears_photoscanned_4k_5949 | box_pears | fruit | shop,street | b=16000 soft=1
+Box_of_strawberries_fe59 | box_strawberries | fruit | shop,street | b=11000
+brass_diya_lantern | diya_lantern | temple_item | temple,home | b=12500 glass=0
+brass_pan_01 | brass_pan | pot_metal | shop,home
+brass_pot_01 | brass_pot_a | pot_metal | shop,home,temple
+brass_pot_02 | brass_pot_b | pot_metal | shop,home,temple
+brass_vase_01 | brass_vase_a | pot_metal | temple,home,shop
+brass_vase_02 | brass_vase_b | pot_metal | temple,home,shop
+brass_vase_03 | brass_vase_c | pot_metal | temple,home,shop
+brass_vase_04 | brass_vase_d | pot_metal | temple,home,shop
+Bunch_Bananas_fd9d | bananas_bunch | fruit | shop,street | b=14000 soft=1
+Cardboard_box_6cb0 | carton_b | carton | shop,street
+Cardboardbox_7dfc | carton_open | carton | shop,street
+carrot_cake | cake_ring | food | shop
+carved_wooden_elephant | elephant_wood | statue | shop,home
+CashRegister_01 | cash_register | shop_item | shop | b=9500
+ceramic_pot | pot_ceramic_lid | pot_metal | shop,home
+ceramic_vase_01 | vase_white_a | pot | shop,home
+ceramic_vase_02 | vase_white_b | pot | shop,home
+ceramic_vase_03 | vase_white_c | pot | shop,home
+Chair_white_plastic_01_907e | chair_plastic_round | chair | shop,yard
+Chicken_Burger_fae5 | bun_stuffed | food | shop
+Chicken_Patty_8581 | puff_cut | food | shop | b=6000 soft=1
+Chicken_Patty_9823 | puff_round | food | shop | b=6000 soft=1
+Chicken_Roll_3557 | roll_stuffed | food | shop
+Chicken_Sandwich_8965 | sandwich_bun | food | shop | b=6000
+cleaner_tin_01 | tin_cleaner | shop_item | shop
+clipboard | clipboard | shop_item | shop,station
+Clothes_Rack_with_coat_hangers_ad44 | clothes_rack | shelf | shop | b=11000
+Coconut_scan_d4cc | coconut_husk | fruit | shop,street,yard | b=8000 soft=1
+Coda_Fridge_e2cd | fridge_drinks | fridge | shop | b=24000
+CoffeeCart_01 | coffee_cart | cart | shop | b=28000
+croissant | croissant_a | food | shop
+Desk_Fan_6c9f | fan_table | fan | shop,home | b=20500
+dirty_football | football_brown | ball | street,park | lod=0 b=5000 soft=1
+drain_cleaner | bottle_drain_cleaner | shop_item | shop
+Egg_04_2414 | egg | food | shop | soft=1
+Electric_fan_de88 | fan_table_teal | fan | shop,home | b=30000 rz=90 drop="^平面\.0(0[678]|1[0-4])$|PowerCord|^plug|^球體|^圓形"
+electric_stove | stove_white | stove | home,shop | b=13500 glass=0
+Folded_Clothes_Stack_4fdb | clothes_folded | clothes | shop,home | b=9000 soft=1
+food_apple_01 | apple | fruit | shop,street
+food_avocado_01 | avocado | fruit | shop,street | b=5000 soft=1
+food_ginger_01 | ginger | fruit | shop | rx=90 s=.25
+food_kiwi_01 | kiwi | fruit | shop
+food_lime_01 | lime | fruit | shop,street
+food_lychee_01 | lychee | fruit | shop
+food_pears_asian_01 | pears | fruit | shop,street | b=12500
+food_pomegranate_01 | pomegranate | fruit | shop,street
+football | football | ball | street,park | split=objs
+Garlic_7fd7 | garlic | fruit | shop | soft=1
+Gas_Can_ec3e | jerrycan_red_new | can | workshop,shop | b=9500
+Gas_cylinder_0956 | gas_cylinder_red | gas | shop,home,street
+Gorenje_fridge_freezer_68f2 | fridge_white | fridge | home,shop | b=12000
+Grey_Fabric_Backpack_with_Leather_fa97 | backpack_grey | clothes | shop,home | keep=LowPoly
+hamburger_buns | bun | food | shop | split=objs
+jug_01 | jug_flowers | pot | shop,home
+lemon | lemon | fruit | shop,street
+long_life_food | food_tin | shop_item | shop | split=objs
+Mango01_b3b5 | mango_green | fruit | shop,street | b=5000 soft=1
+Mango_a813 | mango_orange | fruit | shop,street | soft=1
+Market_Apple_Boxes_3104 | apple_boxes | fruit | shop,street | b=30000 soft=1
+Meat_shop_counter_fridge_cdf8 | counter_fridge | fridge | shop | b=30000 rz=-90
+metal_jug | milk_can | can | shop,yard
+Metal_Storage_Shelf_7150 | shelf_metal_black | shelf | shop,workshop | b=14000
+Metal_Wood_Storage_Shelf_ea04 | shelf_metal_wood | shelf | shop,workshop | b=14000
+Metalic_Cart_c9ee | trolley_white | cart | shop,home | b=70000
+modified_thermos | thermos_green | shop_item | shop,home | b=11500
+multi_cleaner_5_litre | canister_blue | shop_item | shop
+multi_cleaner_bottle | bottle_cleaner_white | shop_item | shop
+office_notepads | notepad | shop_item | shop | split=objs
+Old_dark_saucepan_fbe0 | saucepan_black | pot_metal | home,shop,street | b=9000
+Old_Newspaper_c1da | newspaper_old | litter | shop,street | b=5000 soft=1 split=objs srcsmudge="Diffuse@.525,.51,.64,.87"
+Orange_5129 | orange | fruit | shop,street | b=5000 soft=1
+ornate_mirror_01 | mirror_gold | mirror | home,shop,wall | wall=1 b=14500
+painted_wooden_shelves | shelf_wall_red | shelf | shop,home
+Papaya_big_606c | papaya_green | fruit | shop,street | b=6000 soft=1
+Papaya_Photoscanned_c895 | papaya_yellow | fruit | shop,street | b=6000 soft=1
+Papaya_scan_99cb | papaya_ripe | fruit | shop,street | b=6000 soft=1
+Partridge_Lifting_Beam_Pot_b2af | teapot_black | pot_metal | home,shop | b=9000
+plastic_bottle_gallon | canister_white | shop_item | shop,yard | b=9000
+Plastic_Chair_691b | chair_plastic_arm | chair | shop,yard,street | b=12000
+Plastic_Crates_with_Tangerines_7dcb | orange_crates | fruit | shop,street | b=30000 soft=1
+plastic_thermos | thermos_olive | shop_item | shop,home
+Plastic_watter_bottle_a58d | water_bottle | shop_item | shop,street | b=6000
+pot_enamel_01 | pot_enamel | pot_metal | home,shop | b=11500
+propane_tank | gas_cylinder_small | gas | shop,home
+Rusty_Gas_Cylinder_e7a7 | gas_cylinder_rusty | gas | shop,street,workshop | b=12000 soft=1
+Rusty_Metal_Oil_Barrel_38f3 | barrel_rusty | barrel | workshop,street,harbour
+Scanned_coconut_8dea | coconut_brown | fruit | shop,street,temple | b=8000 soft=1
+Shelf_01 | shelf_white_wood | shelf | shop,home
+Small_burlap_sack_b162 | sack_small | sack | shop,street | b=9000 soft=1
+small_lpg_tank | gas_cylinder_lpg | gas | shop,home,street | b=15500
+Stack_Of_Wooden_Logs_d0e3 | firewood | wood | yard,street,shop | b=15500 soft=1
+stationery_supplies | stationery | shop_item | shop | split=objs
+steel_frame_shelves_01 | shelf_steel_a | shelf | shop,home
+steel_frame_shelves_02 | shelf_steel_b | shelf | shop,home
+steel_frame_shelves_03 | shelf_steel_c | shelf | shop,home | b=9000
+Straw_basket_01_36ba | basket_straw_a | basket | shop,street | b=30000 soft=1
+Straw_basket_02_9177 | basket_straw_b | basket | shop,street | b=30000 soft=1
+strawberry_chocolate_cake | cake_strawberry | food | shop | b=9000
+Strawberry_crate_82a7 | strawberry_crate | fruit | shop,street | b=16000 soft=1
+sweet_potato | sweet_potato | fruit | shop,street
+Tea_Cup_1d80 | tea_cup | shop_item | shop,home | b=4000 soft=1
+tea_set_01 | tea_set | shop_item | shop,home | split=clu:0.002 b=9000
+vintage_electric_kettle | kettle_electric | pot_metal | home,shop | b=14500
+Vintage_Wooden_Chair_3da2 | chair_wood_old | chair | home,shop | b=14000
+wicker_basket_01 | basket_wicker_a | basket | shop,street | b=22500
+wicker_basket_02 | basket_wicker_b | basket | shop,street | b=17500
+wooden_cutting_board | cutting_board | shop_item | shop,home
+wooden_display_shelves_01 | shelf_display | shelf | shop
+worn_metal_rack | shelf_rack_worn | shelf | shop,workshop
+yellow_onion | onion | fruit | shop,street
+
+@Chairs, tables and lamps | b=10000
+caged_hanging_light | lamp_caged_hanging | lamp | workshop,shop | b=22500
+ceiling_fan | ceiling_fan | fan | home,shop | b=16500
+dining_chair_02 | chair_leather | chair | home | b=12000
+folding_wooden_stool | stool_folding | chair | shop,yard
+hanging_industrial_lamp | lamp_hanging | lamp | workshop,shop
+industrial_caged_sconce | lamp_sconce | lamp | wall,workshop | keep="^industrial_caged_sconce_[abc]$" split=objs b=10500
+industrial_wall_lamp | lamp_wall_oval | lamp | wall | wall=1
+industrial_wall_sconce | lamp_wall_bracket | lamp | wall,shop | wall=1
+lightbulb_01 | bulb_glass | lamp | home,shop
+lightbulb_led | bulb_led | lamp | home,shop
+metal_office_desk | desk_steel | table | shop,station
+metal_stool_01 | stool_metal_a | chair | shop,workshop
+metal_stool_02 | stool_metal_b | chair | shop,workshop
+metal_stool_03 | stool_metal_c | chair | shop,workshop
+modern_ceiling_lamp_01 | lamp_globe | lamp | home,shop
+mounted_fluorescent_lights | tube_light | lamp | shop,station,workshop | split=objs
+outdoor_table_chair_set_01 | cafe_set | table | shop,park | split=objs
+painted_wooden_bench | bench_red | bench | yard,home
+painted_wooden_cabinet | cabinet_white | shelf | home,shop
+painted_wooden_cabinet_02 | cabinet_blue | shelf | home,shop
+painted_wooden_chair_01 | chair_white_wood | chair | home
+painted_wooden_chair_02 | chair_painted | chair | home
+painted_wooden_stool | stool_painted | chair | home,shop
+painted_wooden_table | table_painted | table | home,shop
+plastic_monobloc_chair_01 | chair_plastic_white | chair | shop,yard,street
+SchoolChair_01 | chair_school | chair | shop,station
+SchoolDesk_01 | desk_school | table | shop
+small_wooden_table_01 | table_small_wood | table | home
+Television_01 | tv_old_a | tv | home,shop
+television_02 | tv_old_b | tv | home,shop
+vintage_oil_lamp | oil_lamp | lamp | home,temple
+wall_clock | wall_clock | clock | shop,station,wall | wall=1
+wooden_bookshelf_worn | bookshelf_worn | shelf | shop,home | b=10500
+wooden_picnic_table | picnic_table | table | park,yard | b=11000
+wooden_stool_01 | stool_wood_a | chair | home,shop
+wooden_stool_02 | stool_wood_b | chair | home,shop
+wooden_table_02 | table_wood | table | home,shop
+WoodenChair_01 | chair_gothic | chair | home | bad="gothic church chair, European"
+WoodenTable_01 | table_low_long | table | home,shop
+WoodenTable_02 | stool_dark_round | chair | home,shop
+WoodenTable_03 | sideboard_wood | shelf | home,shop
+
+@India | b=12000
+Ancient_Mossy_Stone_Column_ea16 | stone_column_mossy | column | temple
+Antique_Brass_Incense_Burner_ed82 | incense_burner_brass | temple_item | temple,shop | h=.17
+Black_Stone_Ganesha_Statue_2d5b | ganesha_black | statue | temple,shop,home | b=20000 soft=1
+Bronze_Bell_f420 | hand_bell | temple_item | temple
+Carved_Temple_Column_e4ba | temple_column | column | temple | b=24000
+Cow_dung_6020 | cow_dung | litter | street,yard | len=.7 soft=1
+Cricked_Ball_Photoscan_Loved_4b89 | cricket_ball | ball | street,park
+Diya_5880 | diya_clay | temple_item | temple,home | b=6000 soft=1
+Domestic_cat_rigged_6b3b | cat_tabby | animal | street,yard | b=16000 soft=1
+Incense_Burner_a3d9 | incense_burner_gold | temple_item | temple,shop
+Indian_bamboo_basket_578a | basket_bamboo_flat | basket | shop,street
+Indian_Weave_Basket_b9de | basket_woven_blue | basket | shop,home | b=9000 soft=1
+Lord_Shiva_Meditating_Weathered_Stone_df20 | shiva_statue | statue | temple,shop
+Pillar_of_Fruitfulness_4334 | stone_pillar_short | column | temple | b=30000
+Shiv_Lingam_7484 | shiv_lingam | statue | temple | b=9000 soft=1
+Smoking_Incense_bf76 | incense_sticks | temple_item | temple,home | drop=^smoke
+Standing_Ganesha_Statue_Carved_Stone_b31e | ganesha_standing | statue | temple
+Trident_Shiv_Trishul_ac7f | trishul | temple_item | temple | drop="Rope" b=16000
+
+@Harbour | b=15000
+Anchor_b1ff | anchor | anchor | harbour | h=1.1
+Lateral_Sea_Marker_1c35 | sea_marker_dup | buoy | harbour | off=1 bad="same model as lateral_sea_marker, parts missing"
+Rope_with_Easy_Physics_ba7d | rope | rope | harbour | keep="Rope Mesh" b=3000
+Shipping_container_c1a0 | container_blue | container | harbour | keep=handles b=34000
+Shipping_crane_ce3e | harbour_crane | crane | harbour | b=90000 mode=bake
+UsedShippingContainer_a2b3 | container_red | container | harbour | b=17000 rz=90
+
+@Rocks | b=20000 soft=1
+Boulders_Photoscanned_d8b4 | stones_field | rock | yard,street | b=27000
+Moss_Rock_Group_6c1f | rock_group_moss | rock | park,yard | b=60000 t=4096
+Moss_Rock_Wall_e0c9 | rock_cliff | rock | park | b=50000 t=4096
+Mossy_Rock_Pile_01_a5bb | rock_pile_leaves | rock | park,yard | b=35000
+Mountain_Rock_047c | rock_grey_big | rock | park,yard | b=32000
+Red_Flat_Stone_With_Moss_e328 | stone_flat_moss | rock | yard,park
+Rock_Pile_b315 | rock_pile_grey | rock | street,yard | b=40000
+boulder_01 | boulder_brown | rock | park,yard
+coast_land_rocks_02 | coast_rocks_land_a | rock | harbour | b=60000 t=4096
+coast_land_rocks_03 | coast_rocks_land_b | rock | harbour | b=60000 t=4096
+coast_land_rocks_04 | coast_rocks_land_c | rock | harbour | b=60000 t=4096
+coast_rocks_01 | coast_rocks_a | rock | harbour | b=80000 t=4096
+coast_rocks_02 | coast_rocks_b | rock | harbour | b=80000 t=4096
+coast_rocks_03 | coast_rocks_c | rock | harbour | b=80000 t=4096
+coast_rocks_05 | coast_rock_small | rock | harbour | b=40000
+namaqualand_rocks_01 | rock_small | rock | street,yard | b=3000 split=objs
+namaqualand_stones_01 | stone_small | rock | street,yard | b=2000 split=objs
+rock_07 | rock_brown | rock | street,yard | b=4000
+rock_09 | rock_slate | rock | street,yard | b=3000
+rock_face_01 | rock_face_a | rock | park | b=30000 t=4096
+rock_face_02 | rock_face_b | rock | park | b=30000 t=4096
+rock_moss_set_01 | rock_moss_a | rock | park,yard | split=objs b=16500
+rock_moss_set_02 | rock_moss_b | rock | park,yard | split=objs b=16500
+sand_rocks_small_01 | sand_rocks | rock | harbour,street | b=50000 t=4096
+stone_01 | stone_brown | rock | street,yard | b=3000
+

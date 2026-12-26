@@ -1,0 +1,4 @@
+#!/bin/bash
+# compiles the kept Lumen card shaders with Unreal's own DXC and prints their fingerprints; marks the one that crashed. args: <fingerprint>
+cd "$(dirname "$0")"; D="$(cd ../../../Saved/ShaderDebugInfo/PCD3D_SM6 && pwd)"; X="/c/Users/YOUR-NAME/Epic Games/UE_5.9/Engine/Binaries/ThirdParty/ShaderConductor/Win64/dxc.exe"
+find "$D" -type d -name "*LumenCardCS*" | while read d; do for f in $(find "$d" -name "LumenCardComputeShader.usf" | sed 's/ /|/g'); do f="${f//|/ }"; p="$(dirname "$f")"; ( cd "$p"; "$X" -HV 2021 -Zpr -O3 -auto-binding-space 0 -Wno-parentheses-equality -Wno-for-redefinition -disable-lifetime-markers -T cs_6_6 -E Main -Fc out.d3dasm -Fo out.dxil LumenCardComputeShader.usf >/dev/null 2>&1; h=$(grep -a -i -m1 "shader hash" out.d3dasm | sed 's/.*hash: *//' | tr -d '\r'); n=$(echo "$p" | sed 's/.*PCD3D_SM6\/\([^/]*\)\/.*/\1/'); m=""; [ "${h,,}" == "${1,,}" ] && m="   <=== THIS ONE CRASHED"; echo "$h $n$m" ); done; done
